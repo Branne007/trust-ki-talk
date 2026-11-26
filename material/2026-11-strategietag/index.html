@@ -13,8 +13,14 @@
   gesperrt, die Vorbereitung hat keins und bleibt immer sichtbar.
   ?moderator = Steuerleiste und Sprechnotizen, ?alles = alles offen.
   Keine Klasse „praesentation“ auf dieser Seite: Prompts bleiben offen.
-  Bewertung (Note, Kommentar) je Prompt im localStorage, Präfix
-  st2026-11-tag-. Der Kopierknopf setzt sie in die erste Zeile ein.
+  Teil 2b (26.11.2026): „Der 27. November“ neu aufgebaut, dient am
+  Tag zugleich als Präsentation. Stufen 0 bis 10 (Ablauf, A0 bis A4,
+  B, C1 bis C4), Kürzel in Kopfzeile, Überschrift und Inhalt. Das
+  Inhaltsverzeichnis zeigt den ganzen Tag, gesperrte Einträge grau
+  (data-toc-stufe). Bewertungskasten am Ende von A1 bis A4 und C1,
+  Note und Kommentar stehen sofort sichtbar im nächsten Prompt.
+  localStorage, Präfix st2026-11-tag- (note-a1, kommentar-a1, …,
+  erledigt-a0, erledigt-c2 bis -c4).
 
   Nicht verlinkt, nur über den direkten Link erreichbar, noindex.
   Pfade zu CSS und Bildern absolut (/css/…, /material/…), weil Vercel
@@ -33,7 +39,7 @@
 <title>Vorbereitung Strategietag · TRUST#1</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/material/material.css?v=2026-11-26">
+<link rel="stylesheet" href="/material/material.css?v=2026-11-26b">
 <link rel="icon" href="/bilder/TRUST-Signet-512px.png">
 <script>
 /* Sofort beim Laden: Stufen-Sperre aktivieren (außer bei ?alles).
@@ -88,17 +94,26 @@
       <li><a href="#sichten"><span>7</span>Marktrecherche sichten</a></li>
       <li><a href="#tiefe"><span>8</span>Mehr Tiefe</a></li>
       <li><a href="#ordner"><span></span>Dein Ordner</a></li>
-      <li><a href="#tag"><span></span>Der 27. November</a></li>
-      <li class="mat-toc-unter" data-stufe="0"><a href="#tag-ablauf"><span></span>Ablauf</a></li>
-      <li class="mat-toc-unter" data-stufe="1"><a href="#tag-start"><span></span>Start</a></li>
-      <li class="mat-toc-unter" data-stufe="2"><a href="#tag-standort"><span>1</span>Standort</a></li>
-      <li class="mat-toc-unter" data-stufe="3"><a href="#tag-staerken"><span>2</span>Stärken und Markt</a></li>
-      <li class="mat-toc-unter" data-stufe="4"><a href="#tag-engpass"><span>3</span>Engpass</a></li>
-      <li class="mat-toc-unter" data-stufe="5"><a href="#tag-ziel"><span>4</span>Ziel und Weg</a></li>
-      <li class="mat-toc-unter" data-stufe="6"><a href="#tag-pruefstand"><span></span>Auf dem Prüfstand</a></li>
-      <li class="mat-toc-unter" data-stufe="7"><a href="#tag-version2"><span></span>Version 2</a></li>
-      <li class="mat-toc-unter" data-stufe="8"><a href="#tag-geschichte"><span></span>Geschichte und Commitment</a></li>
-      <li class="mat-toc-unter" data-stufe="9"><a href="#tag-weiter"><span></span>Wie es weitergeht</a></li>
+      <li class="mat-toc-gruppe">Der 27. November</li>
+      <li class="toc-tag" data-toc-stufe="0"><a href="#tag-ablauf">Ablauf</a></li>
+      <li class="toc-block">A · Gemeinsam durch den Prozess · 9:00</li>
+      <li class="toc-tag toc-tief" data-toc-stufe="1"><a href="#tag-start"><span>A0</span>Start</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="2"><a href="#tag-standort"><span>A1</span>Standort</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="3"><a href="#tag-staerken"><span>A2</span>Stärken und Markt</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="4"><a href="#tag-engpass"><span>A3</span>Engpass</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="5"><a href="#tag-ziel"><span>A4</span>Ziel und Weg</a></li>
+      <li class="toc-pause">Kaffeepause · 11:00</li>
+      <li class="toc-block">B · Auf dem Prüfstand · 11:15</li>
+      <li class="toc-tag toc-tief" data-toc-stufe="6"><a href="#tag-pruefstand">Slots 1 bis 5</a></li>
+      <li class="toc-pause">Mittagspause · 12:25</li>
+      <li class="toc-tag toc-tief" data-toc-stufe="6"><a href="#tag-pruefstand">Slots 6 und 7 · 13:10</a></li>
+      <li class="toc-pause">Kaffeepause · 13:45</li>
+      <li class="toc-block">C · Schärfen und erzählen · 13:55</li>
+      <li class="toc-tag toc-tief" data-toc-stufe="7"><a href="#tag-version2"><span>C1</span>Version 2</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="8"><a href="#tag-geschichte"><span>C2</span>Geschichte und Commitment</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="9"><a href="#tag-erzaehlrunde"><span>C3</span>Erzählrunde</a></li>
+      <li class="toc-tag toc-tief" data-toc-stufe="10"><a href="#tag-abschluss"><span>C4</span>Abschlussrunde</a></li>
+      <li class="toc-pause">Ende · 15:00</li>
     </ol>
   </nav>
 
@@ -366,57 +381,97 @@ Erstelle das Word-Dokument danach neu. Beende ohne Frage.</pre>
     </section>
 
     <!-- ===================== DER 27. NOVEMBER =====================
-         Teil 2 (26.11.2026). Freischaltung über den Stufen-Worker,
-         Schlüssel talk=2026-11-strategietag. Stufen siehe data-stufe
-         und STUFEN_NAMEN im Skript unten. -->
+         Teil 2b (26.11.2026), neu aufgebaut. Freischaltung über den
+         Stufen-Worker, Schlüssel talk=2026-11-strategietag. Stufen
+         siehe data-stufe und NAMEN im Skript unten. Jeder Abschnitt:
+         Kopfzeile, Überschrift mit Kürzel, Zeit, „So gehst du vor“,
+         Prompt, Bewertungskasten (A1 bis A4, C1) bzw. „Erledigt“.
+         Die Note aus dem Kasten am Ende von A1 steht live im Prompt
+         von A2, usw. (data-note / data-kommentar im Prompt). -->
 
-    <section class="mat-section" id="tag">
-      <h2>Der 27. November</h2>
-      <div id="tag-ablauf" data-stufe="0">
-        <div class="mat-tabelle mat-tabelle-klein">
-          <table>
-            <thead>
-              <tr><th>Zeit</th><th>Was</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="tag-uhrzeit">09:00 – 11:00</td><td>A · Gemeinsam durch den Prozess. Thomas erklärt jeden Schritt am Bildschirm, du arbeitest an deinem Laptop. Nach jedem Schritt bewertest du das Ergebnis mit einer Note (1 bis 10, ohne 7) und einem kurzen Kommentar.</td></tr>
-              <tr><td class="tag-uhrzeit">11:00 – 11:15</td><td>Kaffeepause. Schick vorher deine One-Page V1 an Thomas.</td></tr>
-              <tr><td class="tag-uhrzeit">11:15 – 11:20</td><td>B · Regeln und Reihenfolge</td></tr>
-              <tr><td class="tag-uhrzeit">11:20 – 12:25</td><td>B · Slots 1 bis 6</td></tr>
-              <tr><td class="tag-uhrzeit">12:25 – 13:10</td><td>Mittagspause</td></tr>
-              <tr><td class="tag-uhrzeit">13:10 – 13:21</td><td>B · Slot 7</td></tr>
-              <tr><td class="tag-uhrzeit">13:21 – 13:45</td><td>B · Querblick: Was zeigen alle sieben One-Pages zusammen?</td></tr>
-              <tr><td class="tag-uhrzeit">13:45 – 13:55</td><td>Pause. Die Transkripte sind bis dahin in deinem Postfach.</td></tr>
-              <tr><td class="tag-uhrzeit">13:55 – 14:20</td><td>C · Version 2 mit dem Feedback der Gruppe</td></tr>
-              <tr><td class="tag-uhrzeit">14:20 – 14:45</td><td>C · Geschichte und Commitment</td></tr>
-              <tr><td class="tag-uhrzeit">14:45 – 14:55</td><td>C · Runde: Jeder nennt seinen ersten Schritt bis 10.12.</td></tr>
-              <tr><td class="tag-uhrzeit">14:55 – 15:00</td><td>Abschlussrunde</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="mat-ablauf">
-          <p><strong>So läuft es heute:</strong> Wir arbeiten alle gleichzeitig, Schritt für Schritt. Die Abschnitte erscheinen hier, sobald wir sie erreichen. Block A und Block C laufen in <strong>einem einzigen Chat</strong>: Öffne ihn beim Start und schließ ihn bis zum Ende nicht. Vor jedem Schritt bewertest du das letzte Ergebnis mit einer Note. Damit steuerst du die KI.</p>
-        </div>
-        <aside class="notiz">
-          <span class="notiz-kopf">Sprechnotiz</span>
+    <!-- Anker für ältere Links auf #tag -->
+    <div id="tag" class="tag-anker"></div>
+
+    <!-- Stufe 0 · Ablauf -->
+    <section class="mat-section tag-abschnitt" id="tag-ablauf" data-stufe="0">
+      <p class="tag-kopfzeile">Der 27. November</p>
+      <h2>Unser Weg durch den Tag</h2>
+      <p class="tag-unterzeile">Wir gehen gemeinsam durch den Prozess, jeder an seinem Unternehmen.</p>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>9:00 bis 9:10 Begrüßung: Ziel des Tages (One-Page-Entwurf, Geschichte, erster Schritt bis 10.12.), Haltung: Entwurf, kein Endprodukt. Vertraulichkeit in der Gruppe. Aufnahmen: Block B je Slot, ab 14:30 eine durchgehende Aufnahme für Erzählrunde und Abschlussrunde. Einverständnis einholen.</li>
+        </ul>
+      </aside>
+      <div class="tag-karten">
+        <div class="tag-karte">
+          <span class="tag-karte-buchstabe">A</span>
+          <p class="tag-karte-titel">Gemeinsam durch den Prozess</p>
+          <p class="tag-karte-zeit">9:00 – 11:00</p>
           <ul>
-            <li>Begrüßung 9:00 bis 9:10: Ziel des Tages (One-Page-Entwurf, Geschichte, Commitment bis 10.12.), Haltung: Entwurf, kein Endprodukt. Vertraulichkeit in der Gruppe. Hinweis Aufnahme: nur Block B (Slots, Querblick) und die Abschlussrunde, Einverständnis einholen.</li>
+            <li>A0 Start</li>
+            <li>A1 Standort</li>
+            <li>A2 Stärken und Markt</li>
+            <li>A3 Engpass</li>
+            <li>A4 Ziel und Weg</li>
           </ul>
-        </aside>
+          <p class="tag-karte-ergebnis">→ One-Page Version 1</p>
+        </div>
+        <div class="tag-karte">
+          <span class="tag-karte-buchstabe">B</span>
+          <p class="tag-karte-titel">Auf dem Prüfstand</p>
+          <p class="tag-karte-zeit">11:15 – 13:45</p>
+          <ul>
+            <li>Slots 1 bis 5 · je 13 Min.</li>
+          </ul>
+          <p class="tag-karte-pause">Mittagspause 12:25 – 13:10</p>
+          <ul>
+            <li>Slots 6 und 7</li>
+          </ul>
+          <p class="tag-karte-ergebnis">→ Rückmeldung der Gruppe als Transkript</p>
+        </div>
+        <div class="tag-karte">
+          <span class="tag-karte-buchstabe">C</span>
+          <p class="tag-karte-titel">Schärfen und erzählen</p>
+          <p class="tag-karte-zeit">13:55 – 15:00</p>
+          <ul>
+            <li>C1 Version 2</li>
+            <li>C2 Geschichte und Commitment</li>
+            <li>C3 Erzählrunde</li>
+            <li>C4 Abschlussrunde</li>
+          </ul>
+          <p class="tag-karte-ergebnis">→ One-Page Version 2, deine Geschichte, dein erster Schritt</p>
+        </div>
+      </div>
+      <p class="tag-pausen">Kaffeepause 11:00 · Kaffeepause 13:45 · Ende pünktlich 15:00 Uhr</p>
+      <div class="mat-ablauf tag-so-laeuft">
+        <p><strong>So läuft es heute:</strong> Wir arbeiten alle gleichzeitig, Schritt für Schritt. Die Abschnitte erscheinen hier, sobald Thomas sie freigibt.</p>
+        <p><strong>Ein Chat für den ganzen Tag:</strong> Block A und Block C laufen in einem einzigen Chat. Öffne ihn beim Start und schließ ihn bis zum Ende nicht.</p>
+        <p><strong>Deine Dateien:</strong> Beim Start lädst du alle Dateien aus deinem Ordner „Strategietag 27.11.“ auf einmal in diesen Chat hoch. Danach bleiben sie dort, und die KI greift in jedem Schritt selbst darauf zu. Neu dazu kommt nur am Nachmittag dein Transkript.</p>
+        <p><strong>Deine Note steuert die KI:</strong> Am Ende jedes Schritts bewertest du das Ergebnis. Die Note geht automatisch in den nächsten Prompt.</p>
       </div>
     </section>
 
-    <!-- Stufe 1 · Start -->
-    <section class="mat-section" id="tag-start" data-stufe="1">
-      <h2>Start: alle Unterlagen in einen Chat</h2>
+    <!-- Stufe 1 · A0 Start -->
+    <section class="mat-section tag-abschnitt" id="tag-start" data-stufe="1">
+      <p class="tag-kopfzeile">Block A · Start</p>
+      <h2>A0 · Start</h2>
       <p class="zeit">ca. 15 Min.</p>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
-          <li>9:10 bis 9:25. Rumgehen: Hat jeder alle Dateien hochgeladen? Wer ein anderes Werkzeug nutzt: Läuft der Upload?</li>
+          <li>9:10 bis 9:25. Rumgehen: Hat jeder alle Dateien hochgeladen?</li>
         </ul>
       </aside>
-      <p><strong>Neuer Chat.</strong> Lade alle Dateien aus deinem Ordner „Strategietag 27.11.“ hoch, füge den Prompt ein und schick ihn ab. Die KI prüft nur, ob alles da ist. <strong>Diesen Chat nutzt du den ganzen Tag.</strong></p>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Öffne einen <strong>neuen Chat</strong> in deinem KI-Werkzeug.</li>
+          <li>Lade <strong>alle Dateien</strong> aus deinem Ordner „Strategietag 27.11.“ auf einmal hoch.</li>
+          <li>Kopier den Prompt, füge ihn ein und schick ihn ab.</li>
+          <li>Die KI meldet, welche Dateien sie gefunden hat. <strong>Diesen Chat nutzt du den ganzen Tag.</strong></li>
+        </ol>
+      </div>
       <div class="prompt">
         <div class="prompt-kopf"><strong>Prompt 0 · Start</strong><button type="button" class="kopieren" data-ziel="p-tag-0">Kopieren</button></div>
 <pre id="p-tag-0">Wir entwickeln heute gemeinsam den Entwurf meiner Unternehmensstrategie auf einer Seite (One-Page). Ich habe dir alle meine Unterlagen hochgeladen:
@@ -438,34 +493,31 @@ Prüfe jetzt nur, ob alle Unterlagen da und lesbar sind. Antworte mit höchstens
 Dann wartest du auf Schritt 1.</pre>
       </div>
       <p class="mat-tipp"><strong>Meldet die KI eine fehlende oder unlesbare Datei?</strong> Lade sie im selben Chat nach. Fehlt sie ganz, mach trotzdem weiter. Die KI kennzeichnet dann Annahmen.</p>
+      <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-a0" data-toc="tag-start"><span>Erledigt</span></label></p>
     </section>
 
-    <!-- Stufe 2 · Standort -->
-    <section class="mat-section" id="tag-standort" data-stufe="2">
-      <h2>1 · Standort: Wo stehe ich wirklich?</h2>
+    <!-- Stufe 2 · A1 Standort -->
+    <section class="mat-section tag-abschnitt" id="tag-standort" data-stufe="2">
+      <p class="tag-kopfzeile">Block A · Schritt 1</p>
+      <h2>A1 · Standort: Wo stehe ich wirklich?</h2>
       <p class="zeit">ca. 25 Min.</p>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
-          <li>9:25 bis 9:50. <strong>Erst beim ersten Teilnehmer, der fertig ist, das Ergebnis ansehen</strong> (kein Probelauf gemacht): Stimmt die Score-Regel (60 %, knapp), stimmen die Zahlen, ist es eine Bildschirmseite? Wenn etwas grundsätzlich schiefläuft, allen einen Korrektursatz für die Bewertung von Schritt 2 sagen.</li>
+          <li>9:25 bis 9:50. Beim ersten fertigen Teilnehmer das Ergebnis ansehen: Score-Regel (60 %, knapp), Zahlen, eine Bildschirmseite? Wenn etwas grundsätzlich schiefläuft, allen einen Satz für den Kommentar sagen.</li>
         </ul>
       </aside>
-      <p>Bewerte das Ergebnis vom Start (meist eine 8 oder besser, wenn alle Dateien da sind), dann Prompt kopieren und abschicken. Lies das Ergebnis in Ruhe. Stimmt das Bild?</p>
-      <div class="bewertung" id="bewertung-1">
-        <p class="bewertung-titel">Deine Bewertung des letzten Ergebnisses</p>
-        <fieldset class="noten">
-          <legend>Note</legend>
-          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-1" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-1" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-1" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-1" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-1" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-1" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-1" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-1" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-1" value="10"><span>10</span></label></div>
-          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst den letzten Schritt. 8 oder besser: Feinschliff.</p>
-        </fieldset>
-        <label class="kommentar-label" for="tag-kommentar-1">Kommentar</label>
-        <textarea id="tag-kommentar-1" class="kommentar" rows="2" placeholder="Was passt, was nicht? Ein, zwei Sätze. Gern diktiert."></textarea>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab.</li>
+          <li>Lies das Ergebnis in Ruhe: Stimmt das Bild?</li>
+          <li>Bewerte es unten.</li>
+        </ol>
       </div>
       <div class="prompt">
-        <div class="prompt-kopf"><strong>Prompt 1 · Standort</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-1" data-bewertung="1">Kopieren</button></span></div>
-<pre id="p-tag-1">Meine Bewertung deines letzten Ergebnisses: <span class="ph">[Note]</span> von 10. Mein Kommentar: <span class="ph">[Kommentar]</span>
-
-SCHRITT 1 · STANDORT: WO STEHE ICH WIRKLICH?
+        <div class="prompt-kopf"><strong>Prompt 1 · Standort</strong><button type="button" class="kopieren" data-ziel="p-tag-1">Kopieren</button></div>
+<pre id="p-tag-1">SCHRITT 1 · STANDORT: WO STEHE ICH WIRKLICH?
 
 Nutze dafür vor allem: 03 Wohin will ich (Fragen 1 und 2), 04 Score, 05 Kennzahlen und im Steckbrief den Abschnitt „Was auffällt“.
 
@@ -484,36 +536,43 @@ Liefere:
 FÜR DIE ONE-PAGE
 Feld 2 · Standort heute: höchstens drei Zeilen. Kurzbild, die wichtigste Kennzahl mit Trend, Stufe auf der Treppe.</pre>
       </div>
-      <div class="leitfrage">
-        <span class="leitfrage-kicker">Frage an dich</span>
-        <p>Würde dein bester Mitarbeiter dieses Bild unterschreiben?</p>
+      <div class="bewertung" id="bewertung-a1" data-toc="tag-standort">
+        <p class="bewertung-titel">Wie gut war das Ergebnis von A1?</p>
+        <p class="bewertung-frage">Würde dein bester Mitarbeiter dieses Bild unterschreiben?</p>
+        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <fieldset class="noten">
+          <legend>Note</legend>
+          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a1" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a1" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a1" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a1" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a1" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a1" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a1" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a1" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a1" value="10"><span>10</span></label></div>
+          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst das letzte Ergebnis. 8 oder besser: Feinschliff.</p>
+        </fieldset>
+        <label class="kommentar-label" for="tag-kommentar-a1">Kommentar</label>
+        <textarea id="tag-kommentar-a1" class="kommentar" rows="2" placeholder="Was stimmt nicht, was fehlt, worauf soll die KI im nächsten Schritt achten? Ein, zwei Sätze, gern diktiert."></textarea>
       </div>
     </section>
 
-    <!-- Stufe 3 · Stärken und Markt -->
-    <section class="mat-section" id="tag-staerken" data-stufe="3">
-      <h2>2 · Stärken und Markt: Für wen sind wir stark?</h2>
+    <!-- Stufe 3 · A2 Stärken und Markt -->
+    <section class="mat-section tag-abschnitt" id="tag-staerken" data-stufe="3">
+      <p class="tag-kopfzeile">Block A · Schritt 2</p>
+      <h2>A2 · Stärken und Markt: Für wen sind wir stark?</h2>
       <p class="zeit">ca. 25 Min.</p>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
-          <li>9:50 bis 10:15. Begriff Geschäftsfeld bei Bedarf erklären: eigene Leistung, eigene Kunden, eigene Wettbewerber. Der Engpass der Kunden ist eine Hypothese, die Kunden haben wir noch nicht gefragt.</li>
+          <li>9:50 bis 10:15. Geschäftsfeld bei Bedarf erklären: eigene Leistung, eigene Kunden, eigene Wettbewerber. Der Engpass der Kunden ist eine Hypothese.</li>
         </ul>
       </aside>
-      <p>Bewerte Schritt 1. Hast du mehrere Geschäftsfelder, beginnt die KI mit einer Tabelle und schlägt dir ein Fokusfeld vor. Prüf genau, ob das Fokusfeld stimmt.</p>
-      <div class="bewertung" id="bewertung-2">
-        <p class="bewertung-titel">Deine Bewertung des letzten Ergebnisses</p>
-        <fieldset class="noten">
-          <legend>Note</legend>
-          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-2" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-2" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-2" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-2" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-2" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-2" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-2" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-2" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-2" value="10"><span>10</span></label></div>
-          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst den letzten Schritt. 8 oder besser: Feinschliff.</p>
-        </fieldset>
-        <label class="kommentar-label" for="tag-kommentar-2">Kommentar</label>
-        <textarea id="tag-kommentar-2" class="kommentar" rows="2" placeholder="Was passt, was nicht? Ein, zwei Sätze. Gern diktiert."></textarea>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab. Deine Bewertung von A1 ist schon eingesetzt.</li>
+          <li>Lies das Ergebnis. Hast du mehrere Geschäftsfelder, schlägt dir die KI ein Fokusfeld vor. Prüf genau, ob es stimmt.</li>
+          <li>Bewerte es unten.</li>
+        </ol>
       </div>
+      <p class="bewertung-eingesetzt">Deine Bewertung von A1 ist schon eingesetzt.</p>
       <div class="prompt">
-        <div class="prompt-kopf"><strong>Prompt 2 · Stärken und Markt</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-2" data-bewertung="2">Kopieren</button></span></div>
-<pre id="p-tag-2">Meine Bewertung deines letzten Ergebnisses: <span class="ph">[Note]</span> von 10. Mein Kommentar: <span class="ph">[Kommentar]</span>
+        <div class="prompt-kopf"><strong>Prompt 2 · Stärken und Markt</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-2" data-bewertung="a1" data-bewertung-name="A1">Kopieren</button></span></div>
+<pre id="p-tag-2">Meine Bewertung deines letzten Ergebnisses: <span class="ph" data-note="a1">‹deine Note›</span> von 10. Mein Kommentar: <span class="ph" data-kommentar="a1">‹dein Kommentar›</span>
 
 SCHRITT 2 · STÄRKEN UND MARKT: FÜR WEN SIND WIR STARK?
 
@@ -531,15 +590,24 @@ Liefere:
 FÜR DIE ONE-PAGE
 Feld 3 · Zielgruppe und ihr Engpass: höchstens drei Zeilen. Zielgruppe, ihr Engpass (Hypothese), unsere Nische. Bei mehreren Geschäftsfeldern zusätzlich eine Zeile mit der Rolle jedes Feldes und dem Fokusfeld.</pre>
       </div>
-      <div class="leitfrage">
-        <span class="leitfrage-kicker">Frage an dich</span>
-        <p>Würde dein bester Kunde sagen: Genau dafür kaufen wir bei euch?</p>
+      <div class="bewertung" id="bewertung-a2" data-toc="tag-staerken">
+        <p class="bewertung-titel">Wie gut war das Ergebnis von A2?</p>
+        <p class="bewertung-frage">Würde dein bester Kunde sagen: Genau dafür kaufen wir bei euch?</p>
+        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <fieldset class="noten">
+          <legend>Note</legend>
+          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a2" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a2" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a2" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a2" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a2" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a2" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a2" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a2" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a2" value="10"><span>10</span></label></div>
+          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst das letzte Ergebnis. 8 oder besser: Feinschliff.</p>
+        </fieldset>
+        <label class="kommentar-label" for="tag-kommentar-a2">Kommentar</label>
+        <textarea id="tag-kommentar-a2" class="kommentar" rows="2" placeholder="Was stimmt nicht, was fehlt, worauf soll die KI im nächsten Schritt achten? Ein, zwei Sätze, gern diktiert."></textarea>
       </div>
     </section>
 
-    <!-- Stufe 4 · Engpass -->
-    <section class="mat-section" id="tag-engpass" data-stufe="4">
-      <h2>3 · Engpass: Was hält uns auf?</h2>
+    <!-- Stufe 4 · A3 Engpass -->
+    <section class="mat-section tag-abschnitt" id="tag-engpass" data-stufe="4">
+      <p class="tag-kopfzeile">Block A · Schritt 3</p>
+      <h2>A3 · Engpass: Was hält uns auf?</h2>
       <p class="zeit">ca. 20 Min.</p>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
@@ -547,20 +615,18 @@ Feld 3 · Zielgruppe und ihr Engpass: höchstens drei Zeilen. Zielgruppe, ihr En
           <li>10:15 bis 10:35. EKS in einem Satz: Kraft auf den Engpass konzentrieren, nicht auf alles gleichzeitig.</li>
         </ul>
       </aside>
-      <p>Bewerte Schritt 2. Gesucht ist <strong>ein</strong> Engpass, nicht fünf. Nicht der lauteste Ärger, sondern der Faktor, der alles andere begrenzt.</p>
-      <div class="bewertung" id="bewertung-3">
-        <p class="bewertung-titel">Deine Bewertung des letzten Ergebnisses</p>
-        <fieldset class="noten">
-          <legend>Note</legend>
-          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-3" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-3" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-3" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-3" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-3" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-3" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-3" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-3" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-3" value="10"><span>10</span></label></div>
-          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst den letzten Schritt. 8 oder besser: Feinschliff.</p>
-        </fieldset>
-        <label class="kommentar-label" for="tag-kommentar-3">Kommentar</label>
-        <textarea id="tag-kommentar-3" class="kommentar" rows="2" placeholder="Was passt, was nicht? Ein, zwei Sätze. Gern diktiert."></textarea>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab.</li>
+          <li>Lies das Ergebnis. Gesucht ist <strong>ein</strong> Engpass, nicht fünf: der Faktor, der alles andere begrenzt.</li>
+          <li>Bewerte es unten.</li>
+        </ol>
       </div>
+      <p class="bewertung-eingesetzt">Deine Bewertung von A2 ist schon eingesetzt.</p>
       <div class="prompt">
-        <div class="prompt-kopf"><strong>Prompt 3 · Engpass</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-3" data-bewertung="3">Kopieren</button></span></div>
-<pre id="p-tag-3">Meine Bewertung deines letzten Ergebnisses: <span class="ph">[Note]</span> von 10. Mein Kommentar: <span class="ph">[Kommentar]</span>
+        <div class="prompt-kopf"><strong>Prompt 3 · Engpass</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-3" data-bewertung="a2" data-bewertung-name="A2">Kopieren</button></span></div>
+<pre id="p-tag-3">Meine Bewertung deines letzten Ergebnisses: <span class="ph" data-note="a2">‹deine Note›</span> von 10. Mein Kommentar: <span class="ph" data-kommentar="a2">‹dein Kommentar›</span>
 
 SCHRITT 3 · ENGPASS: WAS HÄLT UNS AUF?
 
@@ -576,36 +642,44 @@ Liefere:
 FÜR DIE ONE-PAGE
 Feld 4 · Mein Engpass: eine Zeile. Dazu eine Zeile Begründung.</pre>
       </div>
-      <div class="leitfrage">
-        <span class="leitfrage-kicker">Frage an dich</span>
-        <p>Wenn genau das gelöst wäre: Was würde dann von allein leichter?</p>
+      <div class="bewertung" id="bewertung-a3" data-toc="tag-engpass">
+        <p class="bewertung-titel">Wie gut war das Ergebnis von A3?</p>
+        <p class="bewertung-frage">Wenn genau dieser Engpass gelöst wäre: Würde dann vieles von allein leichter?</p>
+        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <fieldset class="noten">
+          <legend>Note</legend>
+          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a3" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a3" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a3" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a3" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a3" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a3" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a3" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a3" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a3" value="10"><span>10</span></label></div>
+          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst das letzte Ergebnis. 8 oder besser: Feinschliff.</p>
+        </fieldset>
+        <label class="kommentar-label" for="tag-kommentar-a3">Kommentar</label>
+        <textarea id="tag-kommentar-a3" class="kommentar" rows="2" placeholder="Was stimmt nicht, was fehlt, worauf soll die KI im nächsten Schritt achten? Ein, zwei Sätze, gern diktiert."></textarea>
       </div>
     </section>
 
-    <!-- Stufe 5 · Ziel und Weg -->
-    <section class="mat-section" id="tag-ziel" data-stufe="5">
-      <h2>4 · Ziel und Weg: Wohin, und worauf fokussieren wir uns?</h2>
+    <!-- Stufe 5 · A4 Ziel und Weg -->
+    <section class="mat-section tag-abschnitt" id="tag-ziel" data-stufe="5">
+      <p class="tag-kopfzeile">Block A · Schritt 4</p>
+      <h2>A4 · Ziel und Weg: Wohin, und worauf fokussieren wir uns?</h2>
       <p class="zeit">ca. 25 Min.</p>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
-          <li>10:35 bis 11:00. Wer früher fertig ist: Nein-Liste und Zielsatz laut lesen, klingt das nach dir? Bis 11:00 alle One-Pages V1 im Postfach? In der Kaffeepause in Reihenfolge öffnen, Reihenfolge festlegen (Slot 1 jemand Sicheres, Slot 7 nach dem Mittag).</li>
+          <li>10:35 bis 11:00. Vor der Kaffeepause die Reihenfolge für Block B festlegen (Slot 1 jemand Sicheres).</li>
         </ul>
       </aside>
-      <p>Bewerte Schritt 3. Jetzt entsteht deine <strong>One-Page Version 1</strong>. Speichere das Word-Dokument als <strong>10 One-Page V1</strong> in deinem Ordner und <strong>schick es vor der Kaffeepause per Mail an Thomas</strong>. Er zeigt alle One-Pages nacheinander von seinem Laptop am Bildschirm, so muss niemand umstecken.</p>
-      <div class="bewertung" id="bewertung-4">
-        <p class="bewertung-titel">Deine Bewertung des letzten Ergebnisses</p>
-        <fieldset class="noten">
-          <legend>Note</legend>
-          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-4" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-4" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-4" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-4" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-4" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-4" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-4" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-4" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-4" value="10"><span>10</span></label></div>
-          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst den letzten Schritt. 8 oder besser: Feinschliff.</p>
-        </fieldset>
-        <label class="kommentar-label" for="tag-kommentar-4">Kommentar</label>
-        <textarea id="tag-kommentar-4" class="kommentar" rows="2" placeholder="Was passt, was nicht? Ein, zwei Sätze. Gern diktiert."></textarea>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab.</li>
+          <li>Speichere das Word-Dokument als <strong>10 One-Page V1</strong> in deinem Ordner.</li>
+          <li>Bewerte deine One-Page unten. Das ist deine eigene Sicht, bevor die Gruppe sie hört.</li>
+          <li>Überleg dir in der Kaffeepause deine zwei Minuten für Block B: <strong>dein Kern, dein Fokus, deine offene Stelle.</strong></li>
+        </ol>
       </div>
+      <p class="bewertung-eingesetzt">Deine Bewertung von A3 ist schon eingesetzt.</p>
       <div class="prompt">
-        <div class="prompt-kopf"><strong>Prompt 4 · Ziel und Weg</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-4" data-bewertung="4">Kopieren</button></span></div>
-<pre id="p-tag-4">Meine Bewertung deines letzten Ergebnisses: <span class="ph">[Note]</span> von 10. Mein Kommentar: <span class="ph">[Kommentar]</span>
+        <div class="prompt-kopf"><strong>Prompt 4 · Ziel und Weg</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-4" data-bewertung="a3" data-bewertung-name="A3">Kopieren</button></span></div>
+<pre id="p-tag-4">Meine Bewertung deines letzten Ergebnisses: <span class="ph" data-note="a3">‹deine Note›</span> von 10. Mein Kommentar: <span class="ph" data-kommentar="a3">‹dein Kommentar›</span>
 
 SCHRITT 4 · ZIEL UND WEG: WOHIN, UND WORAUF FOKUSSIEREN WIR UNS?
 
@@ -636,85 +710,84 @@ Unter der One-Page, deutlich getrennt:
 Erstelle die One-Page zusätzlich als Word-Dokument zum Herunterladen, auf einer Seite. Beende ohne Frage.</pre>
       </div>
       <p class="merksatz">Ein Entwurf, kein Endprodukt. Die Gruppe macht ihn besser.</p>
-    </section>
-
-    <!-- Stufe 6 · Auf dem Prüfstand -->
-    <section class="mat-section" id="tag-pruefstand" data-stufe="6">
-      <h2>Auf dem Prüfstand</h2>
-      <aside class="notiz">
-        <span class="notiz-kopf">Sprechnotiz</span>
-        <ul>
-          <li>11:15 bis 11:20: Regeln vorlesen, Reihenfolge nennen, Einverständnis zur Aufnahme. Ab 11:20 Slots 1 bis 6 je 10 Min. plus 1 Min. Wechsel, Ende 12:25. Zeitsignal nach 2 Min. und nach 9 Min. Plaud je Slot neu starten, Dateiname ‚Slot n Vorname‘. In der Mittagspause die Transkripte der Slots 1 bis 6 erzeugen und verschicken. 13:10 Slot 7, danach Querblick, auch aufnehmen. Bis 13:55 Transkript Slot 7 verschicken.</li>
-        </ul>
-      </aside>
-      <p>Jeder stellt seine One-Page Version 1 vor. Die Gruppe prüft sie. Keine Ratschläge, kein Verbessern, nur prüfen.</p>
-      <h3>Dein Slot · 10 Minuten</h3>
-      <div class="mat-tabelle mat-tabelle-klein">
-        <table>
-          <thead>
-            <tr><th>Min.</th><th>Was</th><th>Wer</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>2</td><td>Du stellst deine One-Page vor: Zielsatz, Engpass, Weg. Thomas zeigt sie am Bildschirm.</td><td>du</td></tr>
-            <tr><td>7</td><td>Feedback: Was ist plausibel, was nicht, was fehlt? Reihum, Thomas zuletzt.</td><td>die Gruppe</td></tr>
-            <tr><td>1</td><td>Deine Einordnung: Was nehme ich mit, was nicht?</td><td>du</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tag-klein">Zwischen den Slots eine Minute Wechsel.</p>
-      <div class="mat-ablauf">
-        <p><strong>Regeln fürs Feedback</strong></p>
-        <ol class="kreise">
-          <li>Jeder höchstens ein Punkt.</li>
-          <li>Nichts wiederholen, was schon gesagt wurde.</li>
-          <li>Jeder Punkt beginnt mit „plausibel“, „nicht plausibel“ oder „fehlt“.</li>
-          <li>Prüfen, nicht beraten: keine Lösungen, kein „Ich an deiner Stelle“.</li>
-          <li>Wer vorstellt, hört zu und antwortet erst in seiner Einordnung.</li>
-        </ol>
-      </div>
-      <div class="leitfrage">
-        <span class="leitfrage-kicker">Leitfrage</span>
-        <p>„Ist das plausibel?“</p>
-      </div>
-      <div class="mat-hinweis">
-        <p><strong>Die Slots werden aufgenommen, jeder einzeln.</strong> Dein Transkript kommt spätestens in der Pause um 13:45 Uhr per Mail. Du brauchst es für Block C.</p>
-      </div>
-      <h3>Querblick · 13:21 bis 13:45</h3>
-      <ol class="kreise">
-        <li>Welche Engpässe tauchen bei mehreren auf?</li>
-        <li>Welche Nein-Punkte haben mehrere gemeinsam?</li>
-        <li>Wer kann wem bis zum 10. Dezember helfen? Jeder nennt einen Namen und ein Angebot.</li>
-      </ol>
-    </section>
-
-    <!-- Stufe 7 · Version 2 -->
-    <section class="mat-section" id="tag-version2" data-stufe="7">
-      <h2>Version 2 mit dem Feedback der Gruppe</h2>
-      <p class="zeit">ca. 25 Min.</p>
-      <aside class="notiz">
-        <span class="notiz-kopf">Sprechnotiz</span>
-        <ul>
-          <li>13:55 bis 14:20. Prüfen, ob alle ihr Transkript haben. Hinweis: Die KI soll nicht alles übernehmen. Wer seine Notizen aus dem Querblick hat, schreibt sie in den Kommentar.</li>
-        </ul>
-      </aside>
-      <p><strong>Zurück in deinen Chat vom Vormittag.</strong> Bewerte deine One-Page Version 1 nach dem, was du in der Gruppe gehört hast. Häng das Transkript aus der Mail als Datei an oder füge den Text unten im Prompt ein. Speichere das Ergebnis als <strong>11 One-Page V2</strong>.</p>
-      <div class="bewertung" id="bewertung-5">
-        <p class="bewertung-titel">Deine Bewertung deiner One-Page Version 1</p>
+      <div class="bewertung" id="bewertung-a4" data-toc="tag-ziel">
+        <p class="bewertung-titel">Wie gut ist deine One-Page Version 1?</p>
+        <p class="bewertung-frage">Klingt der Zielsatz nach dir? Würdest du ihn morgen deinem Team sagen?</p>
+        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
         <fieldset class="noten">
           <legend>Note</legend>
-          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-5" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-5" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-5" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-5" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-5" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-5" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-5" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-5" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-5" value="10"><span>10</span></label></div>
-          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst den letzten Schritt. 8 oder besser: Feinschliff.</p>
+          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a4" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a4" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a4" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a4" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a4" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a4" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a4" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a4" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a4" value="10"><span>10</span></label></div>
+          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst das letzte Ergebnis. 8 oder besser: Feinschliff.</p>
         </fieldset>
-        <label class="kommentar-label" for="tag-kommentar-5">Kommentar</label>
-        <textarea id="tag-kommentar-5" class="kommentar" rows="2" placeholder="Was passt, was nicht? Ein, zwei Sätze. Gern diktiert."></textarea>
+        <label class="kommentar-label" for="tag-kommentar-a4">Kommentar</label>
+        <textarea id="tag-kommentar-a4" class="kommentar" rows="2" placeholder="Was stimmt nicht, was fehlt, worauf soll die KI im nächsten Schritt achten? Ein, zwei Sätze, gern diktiert."></textarea>
       </div>
+    </section>
+
+    <!-- Stufe 6 · B Auf dem Prüfstand -->
+    <section class="mat-section tag-abschnitt" id="tag-pruefstand" data-stufe="6">
+      <p class="tag-kopfzeile">Block B</p>
+      <h2>B · Auf dem Prüfstand</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>11:15 Bühnenkasten vorlesen, Reihenfolge nennen. Slots 1 bis 5 ab 11:20 bis 12:25. Zeitsignal nach 2 und nach 11 Min. Plaud je Slot neu starten, Dateiname ‚Slot n Vorname‘. Mittagspause: Transkripte 1 bis 5 verschicken. Slots 6 und 7 ab 13:10, Rest bis 13:45 ist Puffer. Transkripte 6 und 7 bis 13:55.</li>
+        </ul>
+      </aside>
+      <p>Jeder stellt seine One-Page vor, die Gruppe gibt Rückmeldung.</p>
+      <div class="buehne">
+        <p class="buehne-titel">Ein Slot · 3 Schritte · 13 Minuten</p>
+        <ol class="buehne-schritte">
+          <li><strong>Du stellst vor</strong> · 2 Min. · Frei erzählt, nicht vorgelesen: dein Kern (Zielsatz und Nische), dein Fokus (Engpass und Weg) und die Stelle, bei der du selbst noch unsicher bist.</li>
+          <li><strong>Die Gruppe gibt Rückmeldung</strong> · 9 Min. · Ist das plausibel? Wo siehst du Bedarf, weiter zu prüfen oder nachzuschärfen?</li>
+          <li><strong>Du ordnest ein</strong> · 2 Min. · Was nimmst du mit, was nicht?</li>
+        </ol>
+      </div>
+      <div class="mat-ablauf">
+        <p><strong>Spielregeln für die Rückmeldung</strong></p>
+        <ol class="kreise">
+          <li>Jeder nennt den aus seiner Sicht wichtigsten Punkt.</li>
+          <li>Was schon gesagt wurde, wiederholt niemand.</li>
+          <li>Beginne mit „plausibel“, „nicht plausibel“ oder „fehlt“ und begründe es in einem Satz.</li>
+          <li>Beschreib, was dir an der One-Page auffällt, oder stell eine Frage, die beim Weiterdenken hilft.</li>
+        </ol>
+      </div>
+      <div class="mat-hinweis tag-hinweis">
+        <p><strong>Die Slots werden aufgenommen, jeder einzeln.</strong> Dein Transkript kommt spätestens um 13:55 Uhr per Mail. Du brauchst es für Block C.</p>
+      </div>
+    </section>
+
+    <!-- Stufe 7 · C1 Version 2 -->
+    <section class="mat-section tag-abschnitt" id="tag-version2" data-stufe="7">
+      <p class="tag-kopfzeile">Block C · Schritt 1</p>
+      <h2>C1 · Version 2 mit der Rückmeldung der Gruppe</h2>
+      <p class="zeit">ca. 20 Min.</p>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>13:55 bis 14:15. Haben alle ihr Transkript?</li>
+        </ul>
+      </aside>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Öffne die Mail mit deinem Transkript und speichere den Anhang in deinem Ordner „Strategietag 27.11.“.</li>
+          <li>Geh zurück in deinen Chat vom Vormittag.</li>
+          <li>Häng die Transkript-Datei im Chat an.</li>
+          <li>Kopier den Prompt, füge ihn ein und schick ihn ab. Deine Bewertung der One-Page V1 ist schon eingesetzt.</li>
+          <li>Speichere das Word-Dokument als <strong>11 One-Page V2</strong>.</li>
+          <li>Bewerte deine Version 2 unten.</li>
+        </ol>
+      </div>
+      <p class="mat-tipp"><strong>Kannst du keine Datei anhängen?</strong> Kopier den Text aus der Mail unter den Prompt.</p>
+      <p class="bewertung-eingesetzt">Deine Bewertung von A4 ist schon eingesetzt.</p>
       <div class="prompt">
-        <div class="prompt-kopf"><strong>Prompt 5 · Version 2</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-5" data-bewertung="5">Kopieren</button></span></div>
-<pre id="p-tag-5">Meine Bewertung deiner One-Page Version 1: <span class="ph">[Note]</span> von 10. Mein Kommentar: <span class="ph">[Kommentar]</span>
+        <div class="prompt-kopf"><strong>Prompt 5 · Version 2</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-5" data-bewertung="a4" data-bewertung-name="A4">Kopieren</button></span></div>
+<pre id="p-tag-5">Meine Bewertung deiner One-Page Version 1: <span class="ph" data-note="a4">‹deine Note›</span> von 10. Mein Kommentar: <span class="ph" data-kommentar="a4">‹dein Kommentar›</span>
 
 BLOCK C · VERSION 2 MIT DEM FEEDBACK DER GRUPPE
 
-Ich habe meine One-Page Version 1 in meiner Unternehmergruppe vorgestellt. Die Gruppe hat sie geprüft: Was ist plausibel, was nicht, was fehlt? Am Ende habe ich selbst eingeordnet, was ich mitnehme. Das Transkript steht unten oder in der angehängten Datei.
+Ich habe meine One-Page Version 1 in meiner Unternehmergruppe vorgestellt. Die Gruppe hat mir Rückmeldung gegeben: Was ist plausibel, wo sollte ich weiter prüfen oder nachschärfen, was fehlt? Am Ende habe ich selbst eingeordnet, was ich mitnehme. Das Transkript steht in der angehängten Datei.
 
 Liefere:
 1. Das Feedback in einer Tabelle: Punkt | Wer hat es gesagt (falls erkennbar) | übernehmen / prüfen / verwerfen | Begründung in einem Satz. Höchstens acht Punkte, die wichtigsten zuerst.
@@ -725,48 +798,53 @@ Liefere:
 2. Die One-Page Version 2 in derselben Form wie Version 1. Markiere jede geänderte Zeile am Ende mit [neu].
 3. Ein Satz: Was ist die wichtigste Änderung gegenüber Version 1?
 
-Erstelle die One-Page Version 2 als Word-Dokument zum Herunterladen, auf einer Seite. Beende ohne Frage.
-
-Transkript:
-<span class="ph">[Transkript einfügen oder „siehe angehängte Datei“]</span></pre>
+Erstelle die One-Page Version 2 als Word-Dokument zum Herunterladen, auf einer Seite. Beende ohne Frage.</pre>
       </div>
-      <div class="leitfrage">
-        <span class="leitfrage-kicker">Frage an dich</span>
-        <p>Was hat die Gruppe gesehen, das du nicht gesehen hast?</p>
+      <div class="bewertung" id="bewertung-c1" data-toc="tag-version2">
+        <p class="bewertung-titel">Wie gut ist deine One-Page Version 2?</p>
+        <p class="bewertung-frage">Hat die KI das Richtige aus der Rückmeldung übernommen und das andere weggelassen?</p>
+        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <fieldset class="noten">
+          <legend>Note</legend>
+          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-c1" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-c1" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-c1" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-c1" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-c1" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-c1" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-c1" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-c1" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-c1" value="10"><span>10</span></label></div>
+          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst das letzte Ergebnis. 8 oder besser: Feinschliff.</p>
+        </fieldset>
+        <label class="kommentar-label" for="tag-kommentar-c1">Kommentar</label>
+        <textarea id="tag-kommentar-c1" class="kommentar" rows="2" placeholder="Was stimmt nicht, was fehlt, worauf soll die KI im nächsten Schritt achten? Ein, zwei Sätze, gern diktiert."></textarea>
       </div>
     </section>
 
-    <!-- Stufe 8 · Geschichte und Commitment -->
-    <section class="mat-section" id="tag-geschichte" data-stufe="8">
-      <h2>Deine Geschichte und dein Commitment</h2>
-      <p class="zeit">ca. 25 Min.</p>
+    <!-- Stufe 8 · C2 Geschichte und Commitment -->
+    <section class="mat-section tag-abschnitt" id="tag-geschichte" data-stufe="8">
+      <p class="tag-kopfzeile">Block C · Schritt 2</p>
+      <h2>C2 · Deine Geschichte und dein Commitment</h2>
+      <p class="zeit">ca. 15 Min.</p>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
-          <li>14:20 bis 14:45. Danach 14:45 bis 14:55 Runde: Jeder nennt seinen ersten Schritt mit Datum, eine Minute. 14:55 bis 15:00 Abschlussrunde zum Format, aufnehmen: Was war hilfreich, was ändern wir? Dazu die Noten des Tages abfragen.</li>
+          <li>14:15 bis 14:30.</li>
         </ul>
       </aside>
-      <p>Bewerte deine One-Page Version 2. Die KI schreibt die Geschichte, mit der du deinem Team die Strategie erzählst, und schlägt dir drei Schritte bis zum 10. Dezember vor. Speichere das Ergebnis als <strong>12 Geschichte und Commitment</strong>. Lies die Geschichte einmal laut. Klingt sie nach dir?</p>
-      <div class="bewertung" id="bewertung-6">
-        <p class="bewertung-titel">Deine Bewertung deiner One-Page Version 2</p>
-        <fieldset class="noten">
-          <legend>Note</legend>
-          <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-6" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-6" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-6" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-6" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-6" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-6" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-6" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-6" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-6" value="10"><span>10</span></label></div>
-          <p class="noten-hinweis">6 oder schlechter: Die KI überarbeitet zuerst den letzten Schritt. 8 oder besser: Feinschliff.</p>
-        </fieldset>
-        <label class="kommentar-label" for="tag-kommentar-6">Kommentar</label>
-        <textarea id="tag-kommentar-6" class="kommentar" rows="2" placeholder="Was passt, was nicht? Ein, zwei Sätze. Gern diktiert."></textarea>
+      <div class="vorgehen">
+        <p class="vorgehen-titel">So gehst du vor</p>
+        <ol class="kreise">
+          <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab. Deine Bewertung der Version 2 ist schon eingesetzt.</li>
+          <li>Speichere das Word-Dokument als <strong>12 Geschichte und Commitment</strong>.</li>
+          <li>Lies deine Geschichte einmal leise. Klingt sie nach dir? Wenn nicht, sag der KI im Chat, was sie ändern soll.</li>
+          <li>Gleich liest du sie der Gruppe vor.</li>
+        </ol>
       </div>
+      <p class="bewertung-eingesetzt">Deine Bewertung von C1 ist schon eingesetzt.</p>
       <div class="prompt">
-        <div class="prompt-kopf"><strong>Prompt 6 · Geschichte und Commitment</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-6" data-bewertung="6">Kopieren</button></span></div>
-<pre id="p-tag-6">Meine Bewertung deiner One-Page Version 2: <span class="ph">[Note]</span> von 10. Mein Kommentar: <span class="ph">[Kommentar]</span>
+        <div class="prompt-kopf"><strong>Prompt 6 · Geschichte und Commitment</strong><span class="prompt-knoepfe tag-knoepfe"><span class="kopier-meldung" aria-live="polite"></span><button type="button" class="kopieren" data-ziel="p-tag-6" data-bewertung="c1" data-bewertung-name="C1">Kopieren</button></span></div>
+<pre id="p-tag-6">Meine Bewertung deiner One-Page Version 2: <span class="ph" data-note="c1">‹deine Note›</span> von 10. Mein Kommentar: <span class="ph" data-kommentar="c1">‹dein Kommentar›</span>
 
 BLOCK C · MEINE GESCHICHTE UND MEIN COMMITMENT
 
 Teil 1 · Meine Geschichte
 Schreib die Geschichte, mit der ich meinem Team diese Strategie erzähle. Ich will meine Mitarbeiter gewinnen, den Weg mitzugehen und ihn mitzugestalten.
 - Aufbau: Woher wir kommen (aus „Wohin will ich“, Frage 6) · Was sich gerade verändert (Markt und Engpass unserer Kunden) · Wohin wir wollen (Zielsatz und Ziel 2030) · Wie wir es gemeinsam angehen (die Hebel, und wozu wir Nein sagen) · Was das für dich bedeutet, und wo wir dich brauchen.
-- Länge: zwei Minuten gesprochen, also höchstens 300 Wörter. In meiner Sprache, Du-Form ans Team, ohne Floskeln. Nutze meine Kernsätze aus „Wohin will ich“ wörtlich, wo sie passen.
+- Länge: anderthalb Minuten gesprochen, also höchstens 200 Wörter. In meiner Sprache, Du-Form ans Team, ohne Floskeln. Nutze meine Kernsätze aus „Wohin will ich“ wörtlich, wo sie passen.
 - Keine internen Zahlen wie Ergebnis, Gehälter oder Konflikte mit Gesellschaftern. Umsatz- und Wachstumsziele nur, wenn sie in der One-Page stehen.
 - Darunter: meine Kernbotschaft in einem Satz.
 
@@ -775,19 +853,57 @@ Schlag mir drei konkrete Schritte vor, die ich bis zum 10. Dezember erledige, je
 
 Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zum Herunterladen. Beende ohne Frage.</pre>
       </div>
+      <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-c2" data-toc="tag-geschichte"><span>Erledigt</span></label></p>
     </section>
 
-    <!-- Stufe 9 · Wie es weitergeht -->
-    <section class="mat-section" id="tag-weiter" data-stufe="9">
-      <h2>Wie es weitergeht</h2>
+    <!-- Stufe 9 · C3 Erzählrunde -->
+    <section class="mat-section tag-abschnitt" id="tag-erzaehlrunde" data-stufe="9">
+      <p class="tag-kopfzeile">Block C · Schritt 3</p>
+      <h2>C3 · Erzählrunde</h2>
+      <p class="zeit">ca. 20 Min.</p>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>14:30 Plaud starten, eine Aufnahme bis 15:00, nicht unterbrechen. Je etwa 2,5 Min. pro Person, Reaktionen ohne feste Reihenfolge.</li>
+        </ul>
+      </aside>
+      <div class="buehne">
+        <ol class="buehne-schritte">
+          <li><strong>Du liest vor:</strong> deine Geschichte, so wie du sie deinem Team erzählen würdest. Zum Schluss: dein erster Schritt bis 10.12.</li>
+          <li><strong>Die Gruppe:</strong> Was bleibt hängen? Ein, zwei Sätze, spontan.</li>
+        </ol>
+      </div>
+      <div class="mat-hinweis tag-hinweis">
+        <p><strong>Ab jetzt läuft eine Aufnahme bis zum Ende.</strong> Thomas fasst Geschichten und Rückmeldungen in seiner Mail nach dem Tag zusammen.</p>
+      </div>
+      <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-c3" data-toc="tag-erzaehlrunde"><span>Erledigt</span></label></p>
+    </section>
+
+    <!-- Stufe 10 · C4 Abschlussrunde und wie es weitergeht -->
+    <section class="mat-section tag-abschnitt" id="tag-abschluss" data-stufe="10">
+      <p class="tag-kopfzeile">Block C · Schritt 4</p>
+      <h2>C4 · Abschlussrunde und wie es weitergeht</h2>
+      <p class="zeit">ca. 10 Min.</p>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>14:50 Abschlussrunde, Aufnahme läuft weiter. 15:00 pünktlich Schluss, dann Plaud stoppen.</li>
+        </ul>
+      </aside>
+      <div class="buehne">
+        <p class="buehne-satz">Reihum, eine Minute: Was war heute hilfreich? Was sollten wir verbessern?</p>
+      </div>
+      <h3>Wie es weitergeht</h3>
       <ol class="kreise">
         <li><strong>Lass es sacken.</strong> Lies deine One-Page in ein paar Tagen noch einmal. Was stimmt immer noch?</li>
         <li><strong>Sprich mit drei Kunden</strong> über die Hypothese aus Feld 3, bevor du sie deinem Team erzählst.</li>
+        <li><strong>Leg dir ein Projekt an</strong> in deinem KI-Werkzeug und lade One-Page, Geschichte und Unterlagen hinein. So arbeitest du an deiner Strategie weiter, ohne von vorn anzufangen.</li>
         <li><strong>Am 10. Dezember</strong> berichtest du in der Gruppe, was aus deinen drei Schritten geworden ist.</li>
       </ol>
       <div class="mat-kasten-navy">
-        <p><strong>Danke für diesen Tag.</strong> Diese Seite bleibt online. Alle Prompts kannst du jederzeit wieder nutzen.</p>
+        <p><strong>Danke für diesen Tag.</strong> Diese Seite bleibt online. Alle Prompts kannst du jederzeit wieder nutzen. In den nächsten Tagen bekommst du von Thomas eine Mail mit der Zusammenfassung.</p>
       </div>
+      <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-c4" data-toc="tag-abschluss"><span>Erledigt</span></label></p>
     </section>
 
   </main>
@@ -932,15 +1048,22 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
 
 <script>
 /* ============================================================
-   Bewertung am Tag (Prompt 1 bis 6). ES5, ohne Abhängigkeiten.
-   Knopf mit data-bewertung="n" gehört zum Kasten #bewertung-n.
-   Kopiert den Prompt erst, wenn eine Note gewählt ist, und setzt
-   in der ersten Zeile [Note] und [Kommentar] ein. Leerer Kommentar
-   = „kein Kommentar“. Note und Kommentar bleiben nur im Browser
-   (localStorage, Präfix st2026-11-tag-). Kein Versand.
+   Bewertung am Tag (Teil 2b). ES5, ohne Abhängigkeiten.
+   Kasten #bewertung-KZ steht am Ende von A1, A2, A3, A4 und C1.
+   Seine Note und sein Kommentar stehen sofort sichtbar im Prompt
+   des nächsten Abschnitts (Spans mit data-note="KZ" bzw.
+   data-kommentar="KZ"), solange nichts gewählt ist „‹deine Note›“
+   bzw. „‹dein Kommentar›“. Der Kopierknopf mit data-bewertung="KZ"
+   kopiert erst, wenn eine Note gewählt ist. Leerer Kommentar =
+   „kein Kommentar“. Mit Note bekommt der Abschnitt im
+   Inhaltsverzeichnis sein ✓ (data-toc am Kasten).
+   Speicher nur im Browser (localStorage, Präfix st2026-11-tag-,
+   Schlüssel note-KZ und kommentar-KZ). Kein Versand.
    ============================================================ */
 (function () {
   var PRAEFIX = 'st2026-11-tag-';
+  var LEER_NOTE = '‹deine Note›';
+  var LEER_KOMMENTAR = '‹dein Kommentar›';
 
   function lesen(name) {
     try { return window.localStorage.getItem(PRAEFIX + name) || ''; }
@@ -954,50 +1077,94 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
     } catch (e) { /* ohne Speicher weiter */ }
   }
 
-  function einsetzen(text, note, kommentar) {
-    var k = kommentar.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
-    if (!k) { k = 'kein Kommentar'; }
-    var umbruch = text.indexOf('\n');
-    var erste = umbruch === -1 ? text : text.slice(0, umbruch);
-    var rest = umbruch === -1 ? '' : text.slice(umbruch);
-    erste = erste.replace('[Note]', function () { return note; });
-    erste = erste.replace('[Kommentar]', function () { return k; });
-    return erste + rest;
+  function glatt(text) {
+    return text.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
   }
 
-  function einrichten(knopf) {
-    var n = knopf.getAttribute('data-bewertung');
-    var kasten = document.getElementById('bewertung-' + n);
-    var feld = document.getElementById('tag-kommentar-' + n);
-    var pre = document.getElementById(knopf.getAttribute('data-ziel'));
-    var meldung = knopf.parentNode.querySelector('.kopier-meldung');
-    if (!kasten || !feld || !pre) { return; }
-    var noten = kasten.querySelectorAll('input[type="radio"]');
+  function alle(sel) { return document.querySelectorAll(sel); }
 
-    var gespeichert = lesen('note-' + n);
+  function setzeText(liste, text) {
+    for (var i = 0; i < liste.length; i++) { liste[i].textContent = text; }
+  }
+
+  function gewaehlteNote(kasten) {
+    var r = kasten.querySelector('input[type="radio"]:checked');
+    return r ? r.value : '';
+  }
+
+  function tocSetzen(kasten, fertig) {
+    var id = kasten.getAttribute('data-toc');
+    var link = id ? document.querySelector('.mat-toc a[href="#' + id + '"]') : null;
+    if (!link) { return; }
+    var cls = link.className.replace(/\s?fertig\b/g, '');
+    link.className = fertig ? cls + ' fertig' : cls;
+  }
+
+  /* Live-Anzeige: Note und Kommentar von Kasten kz in alle Prompts */
+  function anzeigen(kz) {
+    var kasten = document.getElementById('bewertung-' + kz);
+    var feld = document.getElementById('tag-kommentar-' + kz);
+    var note = gewaehlteNote(kasten);
+    var k = glatt(feld.value);
+    setzeText(alle('[data-note="' + kz + '"]'), note || LEER_NOTE);
+    setzeText(alle('[data-kommentar="' + kz + '"]'), k || LEER_KOMMENTAR);
+    tocSetzen(kasten, !!note);
+  }
+
+  function kastenEinrichten(kasten) {
+    var kz = kasten.id.replace(/^bewertung-/, '');
+    var feld = document.getElementById('tag-kommentar-' + kz);
+    if (!feld) { return; }
+    var noten = kasten.querySelectorAll('input[type="radio"]');
+    var gespeichert = lesen('note-' + kz);
     for (var i = 0; i < noten.length; i++) {
       if (noten[i].value === gespeichert) { noten[i].checked = true; }
       noten[i].addEventListener('change', function () {
-        schreiben('note-' + n, this.value);
-        if (meldung) { meldung.textContent = ''; }
+        schreiben('note-' + kz, this.value);
+        anzeigen(kz);
+        var meldungen = alle('.kopieren[data-bewertung="' + kz + '"]');
+        for (var m = 0; m < meldungen.length; m++) {
+          var ml = meldungen[m].parentNode.querySelector('.kopier-meldung');
+          if (ml) { ml.textContent = ''; }
+        }
       });
     }
-    feld.value = lesen('kommentar-' + n);
-    feld.addEventListener('input', function () { schreiben('kommentar-' + n, feld.value); });
+    feld.value = lesen('kommentar-' + kz);
+    feld.addEventListener('input', function () {
+      schreiben('kommentar-' + kz, feld.value);
+      anzeigen(kz);
+    });
+    anzeigen(kz);
+  }
+
+  function knopfEinrichten(knopf) {
+    var kz = knopf.getAttribute('data-bewertung');
+    var name = knopf.getAttribute('data-bewertung-name') || kz;
+    var kasten = document.getElementById('bewertung-' + kz);
+    var feld = document.getElementById('tag-kommentar-' + kz);
+    var pre = document.getElementById(knopf.getAttribute('data-ziel'));
+    var meldung = knopf.parentNode.querySelector('.kopier-meldung');
+    if (!kasten || !feld || !pre) { return; }
 
     knopf.addEventListener('click', function () {
-      var gewaehlt = kasten.querySelector('input[type="radio"]:checked');
-      if (!gewaehlt) {
-        if (meldung) { meldung.textContent = 'Bitte zuerst deine Note wählen.'; }
+      var note = gewaehlteNote(kasten);
+      if (!note) {
+        if (meldung) { meldung.textContent = 'Bitte zuerst bei ' + name + ' deine Note wählen.'; }
         return;
       }
       if (meldung) { meldung.textContent = ''; }
-      window.matKopieren(knopf, einsetzen(pre.textContent, gewaehlt.value, feld.value));
+      /* Kopie des Prompts mit endgültigen Werten, Anzeige bleibt */
+      var kopie = pre.cloneNode(true);
+      setzeText(kopie.querySelectorAll('[data-note]'), note);
+      setzeText(kopie.querySelectorAll('[data-kommentar]'), glatt(feld.value) || 'kein Kommentar');
+      window.matKopieren(knopf, kopie.textContent);
     });
   }
 
-  var knoepfe = document.querySelectorAll('.kopieren[data-bewertung]');
-  for (var k = 0; k < knoepfe.length; k++) { einrichten(knoepfe[k]); }
+  var kaesten = alle('.bewertung[id^="bewertung-"]');
+  for (var i = 0; i < kaesten.length; i++) { kastenEinrichten(kaesten[i]); }
+  var knoepfe = alle('.kopieren[data-bewertung]');
+  for (var k = 0; k < knoepfe.length; k++) { knopfEinrichten(knoepfe[k]); }
 })();
 </script>
 
@@ -1014,10 +1181,11 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
 (function () {
   var STUFEN_URL = 'https://ki-talk-stufe.thb-ad8.workers.dev/stufe?talk=2026-11-strategietag';
   var ABFRAGE_MS = 5000;
-  var MAX_STUFE = 9;
-  var NAMEN = ['Ablauf', 'Start', 'Standort', 'Stärken und Markt', 'Engpass',
-               'Ziel und Weg', 'Auf dem Prüfstand', 'Version 2',
-               'Geschichte und Commitment', 'Wie es weitergeht'];
+  var MAX_STUFE = 10;
+  var NAMEN = ['Ablauf', 'A0 Start', 'A1 Standort', 'A2 Stärken und Markt',
+               'A3 Engpass', 'A4 Ziel und Weg', 'B Auf dem Prüfstand',
+               'C1 Version 2', 'C2 Geschichte und Commitment',
+               'C3 Erzählrunde', 'C4 Abschlussrunde'];
   var wurzel = document.documentElement;
   var suche = window.location.search;
 
@@ -1034,6 +1202,27 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
 
   function naechste() {
     return aktuell >= MAX_STUFE ? 99 : (aktuell < 0 ? 0 : aktuell) + 1;
+  }
+
+  /* Inhaltsverzeichnis des Tages: Einträge mit data-toc-stufe sind
+     immer sichtbar. Noch nicht freigegeben = grau und nicht klickbar
+     (CSS über .stufen-aktiv, hier dazu aria-disabled und tabindex).
+     Fällt die Sperre nach 6 Sekunden weg, sind sie per CSS wieder
+     normal; aria-disabled wird nur gesetzt, wenn der Worker antwortet. */
+  function tocAnwenden(stufe) {
+    var eintraege = document.querySelectorAll('[data-toc-stufe]');
+    for (var i = 0; i < eintraege.length; i++) {
+      var s = parseInt(eintraege[i].getAttribute('data-toc-stufe'), 10);
+      var link = eintraege[i].querySelector('a');
+      var cls = eintraege[i].className.replace(/\s?frei\b/g, '');
+      if (s <= stufe) {
+        eintraege[i].className = cls + ' frei';
+        if (link) { link.removeAttribute('aria-disabled'); link.removeAttribute('tabindex'); }
+      } else {
+        eintraege[i].className = cls;
+        if (link) { link.setAttribute('aria-disabled', 'true'); link.setAttribute('tabindex', '-1'); }
+      }
+    }
   }
 
   function anwenden(stufe, vonModerator) {
@@ -1053,6 +1242,7 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
         elemente[i].className = elemente[i].className.replace(/\s?frei\b/g, '');
       }
     }
+    tocAnwenden(stufe);
     if (ersterNeuer) {
       if (vonModerator) {
         ersterNeuer.scrollIntoView({ behavior: 'smooth', block: 'start' });

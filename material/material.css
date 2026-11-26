@@ -799,3 +799,185 @@ details.alstext summary {
   .bewertung, .kopier-meldung { display: none !important; }
   .kreise li::before { border: 1px solid var(--color-navy); }
 }
+
+/* ---------- Strategietag, der Tag als Präsentation (Teil 2b, 26.11.2026) ----------
+   Inhaltsverzeichnis mit dem ganzen Tag (gesperrte Einträge grau),
+   Kopfzeile über der Überschrift, Karten im Ablauf, Kasten „So gehst
+   du vor“, Bühnenkasten für den Bildschirm im Raum, Bewertungskasten
+   am Ende eines Schritts. Erstmals genutzt von
+   material/2026-11-strategietag/ (Teil 2b). */
+
+/* Inhaltsverzeichnis des Tages */
+.mat-toc .toc-block {
+  margin: 0.55rem 0 0.1rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-navy);
+}
+.mat-toc .toc-pause {
+  padding: 0.25rem 0;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--color-graylight);
+}
+.mat-toc .toc-tief a { padding-left: 0.9rem; font-size: 1rem; }
+.mat-toc .toc-tief a span { flex-basis: 1.4rem; }
+.stufen-aktiv .mat-toc [data-toc-stufe]:not(.frei) a {
+  color: var(--color-graylight);
+  pointer-events: none;
+  cursor: default;
+}
+.stufen-aktiv .mat-toc [data-toc-stufe]:not(.frei) a span { color: var(--color-graylight); }
+
+/* Das Verzeichnis ist mit dem ganzen Tag höher als ein Laptop-Bildschirm.
+   Klebt es oben fest, scrollt es in sich, damit Block C erreichbar bleibt. */
+@media (min-width: 1000px) {
+  .mat-toc { max-height: calc(100vh - 130px); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+.tag-anker { scroll-margin-top: 110px; }
+
+/* Kopfzeile, Überschrift, Unterzeile */
+.mat-section .tag-kopfzeile {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-orange-dark);
+}
+.mat-section.tag-abschnitt h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); }
+.mat-section .tag-unterzeile { margin: -0.4rem 0 1.25rem; font-size: 1.3rem; color: var(--color-gray); }
+
+/* Karten im Ablauf */
+.tag-karten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+@media (min-width: 760px) {
+  .tag-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.tag-karte {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.1rem 1rem;
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-orange);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+.tag-karte-buchstabe {
+  display: block;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-orange);
+}
+.mat-section .tag-karte-titel {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+.mat-section .tag-karte-zeit { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 700; color: var(--color-orange-dark); }
+.tag-karte ul { margin: 0; padding: 0 0 0 1.1rem; }
+.mat-section .tag-karte li { margin: 0 0 0.25rem; font-size: 1.08rem; }
+.mat-section .tag-karte-pause {
+  margin: 0.5rem -1.1rem;
+  padding: 0.45rem 1.1rem;
+  background: var(--color-bg-warm);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-orange-dark);
+}
+.mat-section .tag-karte-ergebnis {
+  margin: auto 0 0;
+  padding: 0.75rem 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+.mat-section .tag-pausen { margin: 1rem 0 1.5rem; font-size: 1.1rem; font-weight: 700; color: var(--color-gray); }
+.tag-so-laeuft p { margin: 0 0 0.6rem; }
+
+/* So gehst du vor */
+.vorgehen {
+  margin: 0.25rem 0 0;
+  padding: 1rem 1.25rem 0.5rem;
+  border-left: 5px solid var(--color-orange);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+.mat-section .vorgehen-titel {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+.vorgehen .kreise { margin-top: 0.6rem; }
+.vorgehen + .mat-tipp { margin-top: 0.75rem; }
+.mat-section .bewertung-eingesetzt { margin: 1.25rem 0 0; font-size: 0.98rem; color: var(--color-gray); }
+.bewertung-eingesetzt + .prompt { margin-top: 0.4rem; }
+
+/* Bewertungskasten am Ende des Schritts */
+.prompt + .bewertung,
+.merksatz + .bewertung { margin-top: 1.75rem; }
+.mat-section .bewertung-titel { font-size: 1.35rem; }
+.mat-section .bewertung-frage {
+  margin: -0.35rem 0 0.6rem;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--color-navy);
+}
+.mat-section .bewertung-anleitung { margin: 0 0 0.75rem; font-size: 1.08rem; font-weight: 700; }
+
+/* Bühnenkasten: groß für den Bildschirm im Raum */
+.buehne {
+  margin: 1.5rem 0;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  line-height: 1.25;
+}
+.mat-section .buehne p,
+.mat-section .buehne li { font-size: inherit; color: var(--color-white); }
+.mat-section .buehne-titel { margin: 0 0 1rem; font-weight: 700; }
+.mat-section .buehne-satz { margin: 0; font-weight: 700; }
+.buehne-schritte { list-style: none; margin: 0; padding: 0; counter-reset: buehne; }
+.mat-section .buehne-schritte li {
+  position: relative;
+  counter-increment: buehne;
+  margin: 0 0 0.9rem;
+  padding: 0 0 0 2.1em;
+  min-height: 1.6em;
+}
+.mat-section .buehne-schritte li:last-child { margin-bottom: 0; }
+.buehne-schritte li::before {
+  content: counter(buehne);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--color-orange);
+  color: var(--color-white);
+  font-weight: 700;
+  line-height: 1.5em;
+  text-align: center;
+}
+.tag-hinweis { margin: 1.25rem 0 0; }
+
+@media print {
+  .buehne { background: none; color: var(--color-text); border: 2px solid var(--color-navy); font-size: 1.3rem; }
+  .mat-section .buehne p, .mat-section .buehne li { color: var(--color-text); }
+  .tag-karte, .buehne, .vorgehen { break-inside: avoid; box-shadow: none; }
+}
