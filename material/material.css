@@ -483,6 +483,31 @@ details.alstext summary {
 }
 .mod-leiste [hidden] { display: none; }
 
+/* Kleine Leiste (ab 26.11.2026, Strategietag Teil 2d): nur Kürzel,
+   halb durchsichtig bis zum Zeigen, unten Platz frei, damit sie
+   beim Scrollen nichts dauerhaft verdeckt (z. B. Kopierknöpfe). */
+.mod-leiste.klein {
+  right: 0.5rem;
+  bottom: 0.5rem;
+  gap: 0.3rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+.mod-leiste.klein:hover,
+.mod-leiste.klein:focus-within { opacity: 1; }
+.mod-leiste.klein button {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.8rem;
+}
+.mod-leiste.klein .ml-stand { padding: 0 0.2rem; }
+.mod-leiste.klein .ml-meldung { font-size: 0.75rem; }
+.mod-leiste.klein .ml-meldung:empty { display: none; }
+.mod-leiste.klein input { width: 5rem; padding: 0.15rem 0.35rem; font-size: 0.8rem; }
+.mit-leiste body { padding-bottom: 3rem; }
+
 @media print {
   .stufen-aktiv [data-stufe]:not(.frei) { display: block !important; }
   .stufe-neu, .mod-leiste { display: none !important; }
@@ -491,7 +516,9 @@ details.alstext summary {
 /* ---------- Präsentationsmodus und Sprechnotizen (ab November 2026) ----------
    <html class="praesentation"> während des Talks (bis Stufe 98):
    Lesetext verborgen, Stichworte sichtbar, Prompts zugeklappt.
-   <html class="moderator"> nur mit ?moderator: Sprechnotizen sichtbar. */
+   <html class="moderator"> nur mit ?moderator: Sprechnotizen sichtbar
+   (material/2026-11/). <html class="notizen"> nur mit ?notizen:
+   Sprechnotizen sichtbar (ab Strategietag Teil 2d). */
 
 .kurz, .notiz, .ansehen { display: none; }
 .praesentation .kurz { display: block; }
@@ -499,7 +526,8 @@ details.alstext summary {
 .praesentation .ansehen { display: inline-block; }
 .praesentation .prompt pre { display: none; }
 .praesentation .prompt.offen pre { display: block; }
-.moderator .notiz { display: block; }
+.moderator .notiz,
+.notizen .notiz { display: block; }
 
 .mat-section .stichworte {
   list-style: none;

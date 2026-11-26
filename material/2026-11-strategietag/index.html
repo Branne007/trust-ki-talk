@@ -11,7 +11,8 @@
   über den Stufen-Worker (stufe-worker/), Schlüssel
   talk=2026-11-strategietag. Nur Elemente mit data-stufe werden
   gesperrt, die Vorbereitung hat keins und bleibt immer sichtbar.
-  ?moderator = Steuerleiste und Sprechnotizen, ?alles = alles offen.
+  ?moderator = Steuerleiste (ab Teil 2d ohne Sprechnotizen),
+  ?alles = alles offen.
   Keine Klasse „praesentation“ auf dieser Seite: Prompts bleiben offen.
   Teil 2b (26.11.2026): „Der 27. November“ neu aufgebaut, dient am
   Tag zugleich als Präsentation. Stufen 0 bis 10 (Ablauf, A0 bis A4,
@@ -24,6 +25,13 @@
   Teil 2c (26.11.2026): Kommentar ist Pflicht zum Kopieren und für
   den Haken. „Erledigt“ auch bei Ablauf (erledigt-ablauf) und B
   (erledigt-b, Haken an beiden Slot-Zeilen).
+  Teil 2d (26.11.2026): Am Tag gibt es nur einen Bildschirm, den die
+  Gruppe sieht. ?moderator zeigt deshalb nur die Steuerleiste, keine
+  Sprechnotizen, sonst sieht die Seite aus wie ohne Parameter. Neuer
+  Parameter ?notizen zeigt die Sprechnotizen (Klasse „notizen“ am
+  <html>), allein oder kombiniert, z. B. ?alles&notizen. Die Leiste ist
+  klein (Klasse „klein“), zeigt nur Kürzel und ist halb durchsichtig,
+  bis man auf sie zeigt. Unten Platz frei, damit sie nichts verdeckt.
 
   Nicht verlinkt, nur über den direkten Link erreichbar, noindex.
   Pfade zu CSS und Bildern absolut (/css/…, /material/…), weil Vercel
@@ -42,13 +50,17 @@
 <title>Vorbereitung Strategietag · TRUST#1</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/material/material.css?v=2026-11-26c">
+<link rel="stylesheet" href="/material/material.css?v=2026-11-26d">
 <link rel="icon" href="/bilder/TRUST-Signet-512px.png">
 <script>
 /* Sofort beim Laden: Stufen-Sperre aktivieren (außer bei ?alles).
    Betrifft nur Elemente mit data-stufe. Fällt das Skript unten aus,
    hebt ein Zeitlimit die Sperre nach 6 Sekunden wieder auf. */
 (function () {
+  /* Teil 2d: Sprechnotizen nur mit ?notizen, unabhängig von ?moderator */
+  if (/[?&]notizen\b/.test(window.location.search)) {
+    document.documentElement.className += ' notizen';
+  }
   if (!/[?&]alles\b/.test(window.location.search)) {
     document.documentElement.className += ' stufen-aktiv';
     window.setTimeout(function () {
@@ -1202,6 +1214,7 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
    Teilnehmer: fragt alle 5 Sekunden den Stufen-Worker und zeigt
    alle Elemente mit data-stufe <= aktueller Stufe.
    Moderator (?moderator): Steuerleiste, setzt die Stufe per POST.
+   Keine Sprechnotizen, die kommen nur mit ?notizen (Skript im <head>).
    Kommt binnen 6 Sekunden keine Antwort, hebt das Skript im <head>
    die Sperre auf und alles ist sichtbar.
    ============================================================ */
@@ -1225,6 +1238,13 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
     if (s < 0) { return '–'; }
     if (s > MAX_STUFE) { return '99 · alles offen'; }
     return s + ' · ' + NAMEN[s];
+  }
+
+  /* Kurzform für die kleine Leiste: nur das Kürzel (A1, B, C3) */
+  function stufenKurz(s) {
+    if (s < 0) { return '–'; }
+    if (s > MAX_STUFE) { return 'alles'; }
+    return s === 0 ? 'Ablauf' : NAMEN[s].split(' ')[0];
   }
 
   function naechste() {
@@ -1320,9 +1340,12 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
   var leiste = null;
   function leisteAktualisieren() {
     if (!leiste) { return; }
-    leiste.querySelector('.ml-stand').textContent = 'Stufe ' + stufenName(aktuell);
-    leiste.querySelector('.ml-weiter').textContent = aktuell > MAX_STUFE
-      ? 'Alles ist offen' : 'Weiter: ' + stufenName(naechste()) + ' ›';
+    var stand = leiste.querySelector('.ml-stand');
+    var weiter = leiste.querySelector('.ml-weiter');
+    stand.textContent = stufenKurz(aktuell);
+    stand.title = 'Stufe ' + stufenName(aktuell);
+    weiter.textContent = aktuell > MAX_STUFE ? '✓' : stufenKurz(naechste()) + ' ›';
+    weiter.title = aktuell > MAX_STUFE ? 'Alles ist offen' : 'Weiter: ' + stufenName(naechste());
   }
 
   function schluessel() {
@@ -1355,16 +1378,16 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
   }
 
   if (istModerator) {
-    wurzel.className += ' moderator';
+    wurzel.className += ' mit-leiste';
     leiste = document.createElement('div');
-    leiste.className = 'mod-leiste';
+    leiste.className = 'mod-leiste klein';
     leiste.innerHTML =
       '<span class="ml-stand">Stufe –</span>' +
       '<button type="button" class="ml-zurueck" title="Eine Stufe zurück">‹</button>' +
       '<button type="button" class="ml-weiter">Weiter ›</button>' +
-      '<button type="button" class="ml-alles" title="Alles freigeben">Alles</button>' +
+      '<button type="button" class="ml-alles" title="Alles freigeben">99</button>' +
       '<span class="ml-meldung"></span>' +
-      '<span class="ml-key"' + (schluessel() ? ' hidden' : '') + '><input type="password" placeholder="Schlüssel" aria-label="Moderator-Schlüssel"><button type="button">OK</button></span>';
+      '<span class="ml-key"' + (schluessel() ? ' hidden' : '') + '><input type="password" placeholder="Schl." aria-label="Moderator-Schlüssel"><button type="button">OK</button></span>';
     document.body.appendChild(leiste);
     leiste.querySelector('.ml-weiter').addEventListener('click', function () { setzen(naechste()); });
     leiste.querySelector('.ml-zurueck').addEventListener('click', function () { setzen((aktuell > MAX_STUFE ? MAX_STUFE : aktuell) - 1); });
