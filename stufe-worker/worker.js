@@ -48,8 +48,8 @@ export default {
     }
 
     var talk = url.searchParams.get('talk') || '';
-    if (!/^\d{4}-\d{2}$/.test(talk)) {
-      return antwort({ fehler: 'talk fehlt oder falsch (JJJJ-MM)' }, 400, cors);
+    if (!/^\d{4}-\d{2}(-[a-z0-9-]{1,40})?$/.test(talk)) {
+      return antwort({ fehler: 'talk fehlt oder falsch (JJJJ-MM oder JJJJ-MM-name)' }, 400, cors);
     }
     var schluessel = 'stufe:' + talk;
 

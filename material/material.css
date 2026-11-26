@@ -674,3 +674,128 @@ details.alstext summary {
   .mat-section .mat-kasten-navy p, .mat-kasten-navy a { color: var(--color-text); }
   .mat-ablauf, .mat-hinweis, .mat-tipp, .mat-kasten-navy, .checkliste li { break-inside: avoid; }
 }
+
+/* ---------- Strategietag, der Tag (ab 26.11.2026) ----------
+   Unterpunkte im Inhaltsverzeichnis, Nummernkreise, Bewertungskasten
+   mit Notenknöpfen (1 bis 10 ohne 7) und Kommentar, Meldung neben
+   dem Kopierknopf. Nur Navy, Orange und die vorhandenen Flächen.
+   Erstmals genutzt von material/2026-11-strategietag/ (Teil 2). */
+
+.mat-toc .mat-toc-unter a { padding-left: 1rem; font-size: 1rem; }
+.mat-toc .mat-toc-unter a span { flex-basis: 1.1rem; }
+
+.tag-uhrzeit { white-space: nowrap; }
+.mat-section .tag-klein { margin: 0.5rem 0 1.5rem; font-size: 0.95rem; color: var(--color-gray); }
+
+/* Nummernkreise */
+.kreise { list-style: none; margin: 1rem 0 0; padding: 0; counter-reset: kreis; }
+.mat-section .kreise li {
+  position: relative;
+  counter-increment: kreis;
+  margin: 0 0 0.75rem;
+  padding: 0.1rem 0 0 2.6rem;
+  min-height: 2rem;
+}
+.kreise li::before {
+  content: counter(kreis);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.9rem;
+  text-align: center;
+}
+.mat-ablauf .kreise { margin-top: 0.75rem; }
+.mat-ablauf .kreise li:last-child { margin-bottom: 0; }
+
+/* Bewertungskasten */
+.bewertung {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-warm);
+}
+.mat-section .bewertung-titel {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+.noten { margin: 0; padding: 0; border: 0; min-width: 0; }
+.noten legend,
+.kommentar-label {
+  display: block;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-orange-dark);
+}
+.noten-reihe {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 2.75rem));
+  gap: 0.4rem;
+}
+.note { position: relative; display: block; cursor: pointer; }
+.note input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.note span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--color-navy);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.note:hover span { background: var(--color-bg); }
+.note input:checked + span {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+.note input:focus-visible + span { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+.mat-section .noten-hinweis { margin: 0.45rem 0 0.9rem; font-size: 0.95rem; color: var(--color-gray); }
+.kommentar {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-white);
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--color-text);
+  resize: vertical;
+}
+.kommentar:focus { outline: 2px solid var(--color-navy); outline-offset: 1px; }
+.bewertung + .prompt { margin-top: 0.75rem; }
+
+/* Meldung neben dem Kopierknopf */
+.tag-knoepfe { align-items: center; }
+.kopier-meldung { font-size: 1rem; font-weight: 700; color: var(--color-white); }
+.kopier-meldung:empty { display: none; }
+
+@media print {
+  .bewertung, .kopier-meldung { display: none !important; }
+  .kreise li::before { border: 1px solid var(--color-navy); }
+}
