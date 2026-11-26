@@ -711,6 +711,7 @@ details.alstext summary {
   line-height: 1.9rem;
   text-align: center;
 }
+.kreise-orange li::before { background: #F18423; color: #fff; }
 .mat-ablauf .kreise { margin-top: 0.75rem; }
 .mat-ablauf .kreise li:last-child { margin-bottom: 0; }
 

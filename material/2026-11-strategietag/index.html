@@ -21,6 +21,9 @@
   Note und Kommentar stehen sofort sichtbar im nächsten Prompt.
   localStorage, Präfix st2026-11-tag- (note-a1, kommentar-a1, …,
   erledigt-a0, erledigt-c2 bis -c4).
+  Teil 2c (26.11.2026): Kommentar ist Pflicht zum Kopieren und für
+  den Haken. „Erledigt“ auch bei Ablauf (erledigt-ablauf) und B
+  (erledigt-b, Haken an beiden Slot-Zeilen).
 
   Nicht verlinkt, nur über den direkten Link erreichbar, noindex.
   Pfade zu CSS und Bildern absolut (/css/…, /material/…), weil Vercel
@@ -39,7 +42,7 @@
 <title>Vorbereitung Strategietag · TRUST#1</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/material/material.css?v=2026-11-26b">
+<link rel="stylesheet" href="/material/material.css?v=2026-11-26c">
 <link rel="icon" href="/bilder/TRUST-Signet-512px.png">
 <script>
 /* Sofort beim Laden: Stufen-Sperre aktivieren (außer bei ?alles).
@@ -450,6 +453,7 @@ Erstelle das Word-Dokument danach neu. Beende ohne Frage.</pre>
         <p><strong>Deine Dateien:</strong> Beim Start lädst du alle Dateien aus deinem Ordner „Strategietag 27.11.“ auf einmal in diesen Chat hoch. Danach bleiben sie dort, und die KI greift in jedem Schritt selbst darauf zu. Neu dazu kommt nur am Nachmittag dein Transkript.</p>
         <p><strong>Deine Note steuert die KI:</strong> Am Ende jedes Schritts bewertest du das Ergebnis. Die Note geht automatisch in den nächsten Prompt.</p>
       </div>
+      <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-ablauf" data-toc="tag-ablauf"><span>Erledigt</span></label></p>
     </section>
 
     <!-- Stufe 1 · A0 Start -->
@@ -460,6 +464,7 @@ Erstelle das Word-Dokument danach neu. Beende ohne Frage.</pre>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI bekommt die Spielregeln für den Tag und prüft nur, ob alle Unterlagen da und lesbar sind.</li>
           <li>9:10 bis 9:25. Rumgehen: Hat jeder alle Dateien hochgeladen?</li>
         </ul>
       </aside>
@@ -504,6 +509,7 @@ Dann wartest du auf Schritt 1.</pre>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI zeichnet aus Zahlen, Score, Interview und Website ein ehrliches Bild, wo dein Unternehmen und du heute stehen.</li>
           <li>9:25 bis 9:50. Beim ersten fertigen Teilnehmer das Ergebnis ansehen: Score-Regel (60 %, knapp), Zahlen, eine Bildschirmseite? Wenn etwas grundsätzlich schiefläuft, allen einen Satz für den Kommentar sagen.</li>
         </ul>
       </aside>
@@ -511,6 +517,7 @@ Dann wartest du auf Schritt 1.</pre>
         <p class="vorgehen-titel">So gehst du vor</p>
         <ol class="kreise">
           <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab.</li>
+          <li><strong>Während die KI arbeitet:</strong> Lies den Prompt in Ruhe mit. Dann weißt du, worauf sie achtet.</li>
           <li>Lies das Ergebnis in Ruhe: Stimmt das Bild?</li>
           <li>Bewerte es unten.</li>
         </ol>
@@ -539,7 +546,7 @@ Feld 2 · Standort heute: höchstens drei Zeilen. Kurzbild, die wichtigste Kennz
       <div class="bewertung" id="bewertung-a1" data-toc="tag-standort">
         <p class="bewertung-titel">Wie gut war das Ergebnis von A1?</p>
         <p class="bewertung-frage">Würde dein bester Mitarbeiter dieses Bild unterschreiben?</p>
-        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <p class="bewertung-anleitung">Note anklicken und Kommentar schreiben, beides ist Pflicht. Bei einer guten Note reicht ‚passt‘. Bei 6 oder schlechter: Was stimmt nicht, worauf soll die KI achten?</p>
         <fieldset class="noten">
           <legend>Note</legend>
           <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a1" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a1" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a1" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a1" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a1" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a1" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a1" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a1" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a1" value="10"><span>10</span></label></div>
@@ -558,6 +565,7 @@ Feld 2 · Standort heute: höchstens drei Zeilen. Kurzbild, die wichtigste Kennz
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI sucht eure nachweisbaren Stärken, die Zielgruppe mit dem besten Fit und deren drängendstes Problem und formuliert daraus eure Nische. Bei mehreren Geschäftsfeldern wählt sie ein Fokusfeld.</li>
           <li>9:50 bis 10:15. Geschäftsfeld bei Bedarf erklären: eigene Leistung, eigene Kunden, eigene Wettbewerber. Der Engpass der Kunden ist eine Hypothese.</li>
         </ul>
       </aside>
@@ -565,7 +573,8 @@ Feld 2 · Standort heute: höchstens drei Zeilen. Kurzbild, die wichtigste Kennz
         <p class="vorgehen-titel">So gehst du vor</p>
         <ol class="kreise">
           <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab. Deine Bewertung von A1 ist schon eingesetzt.</li>
-          <li>Lies das Ergebnis. Hast du mehrere Geschäftsfelder, schlägt dir die KI ein Fokusfeld vor. Prüf genau, ob es stimmt.</li>
+          <li><strong>Während die KI arbeitet:</strong> Lies den Prompt in Ruhe mit. Dann weißt du, worauf sie achtet.</li>
+          <li>Lies das Ergebnis. Hast du mehrere Geschäftsfelder, schlägt dir die KI ein Fokusfeld vor. <strong>Prüf genau, ob es stimmt: Darauf bauen Engpass und Weg auf.</strong> Ist es das falsche, schreib das in deinen Kommentar.</li>
           <li>Bewerte es unten.</li>
         </ol>
       </div>
@@ -593,7 +602,7 @@ Feld 3 · Zielgruppe und ihr Engpass: höchstens drei Zeilen. Zielgruppe, ihr En
       <div class="bewertung" id="bewertung-a2" data-toc="tag-staerken">
         <p class="bewertung-titel">Wie gut war das Ergebnis von A2?</p>
         <p class="bewertung-frage">Würde dein bester Kunde sagen: Genau dafür kaufen wir bei euch?</p>
-        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <p class="bewertung-anleitung">Note anklicken und Kommentar schreiben, beides ist Pflicht. Bei einer guten Note reicht ‚passt‘. Bei 6 oder schlechter: Was stimmt nicht, worauf soll die KI achten?</p>
         <fieldset class="noten">
           <legend>Note</legend>
           <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a2" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a2" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a2" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a2" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a2" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a2" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a2" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a2" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a2" value="10"><span>10</span></label></div>
@@ -612,6 +621,7 @@ Feld 3 · Zielgruppe und ihr Engpass: höchstens drei Zeilen. Zielgruppe, ihr En
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI prüft drei Kandidaten und benennt den einen Engpass, der euch am stärksten bremst.</li>
           <li>10:15 bis 10:35. EKS in einem Satz: Kraft auf den Engpass konzentrieren, nicht auf alles gleichzeitig.</li>
         </ul>
       </aside>
@@ -619,6 +629,7 @@ Feld 3 · Zielgruppe und ihr Engpass: höchstens drei Zeilen. Zielgruppe, ihr En
         <p class="vorgehen-titel">So gehst du vor</p>
         <ol class="kreise">
           <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab.</li>
+          <li><strong>Während die KI arbeitet:</strong> Lies den Prompt in Ruhe mit. Dann weißt du, worauf sie achtet.</li>
           <li>Lies das Ergebnis. Gesucht ist <strong>ein</strong> Engpass, nicht fünf: der Faktor, der alles andere begrenzt.</li>
           <li>Bewerte es unten.</li>
         </ol>
@@ -645,7 +656,7 @@ Feld 4 · Mein Engpass: eine Zeile. Dazu eine Zeile Begründung.</pre>
       <div class="bewertung" id="bewertung-a3" data-toc="tag-engpass">
         <p class="bewertung-titel">Wie gut war das Ergebnis von A3?</p>
         <p class="bewertung-frage">Wenn genau dieser Engpass gelöst wäre: Würde dann vieles von allein leichter?</p>
-        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <p class="bewertung-anleitung">Note anklicken und Kommentar schreiben, beides ist Pflicht. Bei einer guten Note reicht ‚passt‘. Bei 6 oder schlechter: Was stimmt nicht, worauf soll die KI achten?</p>
         <fieldset class="noten">
           <legend>Note</legend>
           <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a3" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a3" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a3" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a3" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a3" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a3" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a3" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a3" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a3" value="10"><span>10</span></label></div>
@@ -664,6 +675,7 @@ Feld 4 · Mein Engpass: eine Zeile. Dazu eine Zeile Begründung.</pre>
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI entwickelt drei Innovationsideen und baut die One-Page Version 1 mit Zielsatz, Weg, Nein-Liste und ersten Schritten.</li>
           <li>10:35 bis 11:00. Vor der Kaffeepause die Reihenfolge für Block B festlegen (Slot 1 jemand Sicheres).</li>
         </ul>
       </aside>
@@ -671,6 +683,7 @@ Feld 4 · Mein Engpass: eine Zeile. Dazu eine Zeile Begründung.</pre>
         <p class="vorgehen-titel">So gehst du vor</p>
         <ol class="kreise">
           <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab.</li>
+          <li><strong>Während die KI arbeitet:</strong> Lies den Prompt in Ruhe mit. Dann weißt du, worauf sie achtet.</li>
           <li>Speichere das Word-Dokument als <strong>10 One-Page V1</strong> in deinem Ordner.</li>
           <li>Bewerte deine One-Page unten. Das ist deine eigene Sicht, bevor die Gruppe sie hört.</li>
           <li>Überleg dir in der Kaffeepause deine zwei Minuten für Block B: <strong>dein Kern, dein Fokus, deine offene Stelle.</strong></li>
@@ -686,6 +699,8 @@ SCHRITT 4 · ZIEL UND WEG: WOHIN, UND WORAUF FOKUSSIEREN WIR UNS?
 Nutze dafür vor allem: 03 Wohin will ich (Fragen 3, 4, 5 und 7), alle Ergebnisse aus den Schritten 1 bis 3 und, falls vorhanden, weitere Unterlagen ab 06.
 
 Gesellschafter: Gehört das Unternehmen nicht oder nicht allein mir, sind die Ziele der Gesellschafter der Rahmen. Nutze, was in meinen Unterlagen dazu steht. Was nicht bekannt ist, schreibst du als offene Frage für das Gespräch mit dem Gesellschafter. Hebel, die seine Zustimmung brauchen, markierst du mit [abstimmen].
+
+Mehrere Geschäftsfelder: Zielsatz, Engpass und der Weg beziehen sich auf das Fokusfeld aus Schritt 2. Ziel 2030 und Zwischenziel 2027 gelten für das ganze Unternehmen. Die anderen Felder stehen mit ihrer Rolle in Feld 3. Ein Feld mit der Rolle „zurückfahren“ gehört in die Nein-Liste.
 
 Liefere zuerst:
 1. Drei Innovationsansätze: Ansätze, die direkt am Engpass der Zielgruppe aus Schritt 2 ansetzen und zu unseren Stärken passen. Je Ansatz zwei Sätze: was, und warum gerade wir. Höchstens einer davon wird ein Hebel, die anderen kommen in den Ideenspeicher.
@@ -713,7 +728,7 @@ Erstelle die One-Page zusätzlich als Word-Dokument zum Herunterladen, auf einer
       <div class="bewertung" id="bewertung-a4" data-toc="tag-ziel">
         <p class="bewertung-titel">Wie gut ist deine One-Page Version 1?</p>
         <p class="bewertung-frage">Klingt der Zielsatz nach dir? Würdest du ihn morgen deinem Team sagen?</p>
-        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <p class="bewertung-anleitung">Note anklicken und Kommentar schreiben, beides ist Pflicht. Bei einer guten Note reicht ‚passt‘. Bei 6 oder schlechter: Was stimmt nicht, worauf soll die KI achten?</p>
         <fieldset class="noten">
           <legend>Note</legend>
           <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-a4" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-a4" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-a4" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-a4" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-a4" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-a4" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-a4" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-a4" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-a4" value="10"><span>10</span></label></div>
@@ -755,6 +770,7 @@ Erstelle die One-Page zusätzlich als Word-Dokument zum Herunterladen, auf einer
       <div class="mat-hinweis tag-hinweis">
         <p><strong>Die Slots werden aufgenommen, jeder einzeln.</strong> Dein Transkript kommt spätestens um 13:55 Uhr per Mail. Du brauchst es für Block C.</p>
       </div>
+      <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-b" data-toc="tag-pruefstand"><span>Erledigt</span></label></p>
     </section>
 
     <!-- Stufe 7 · C1 Version 2 -->
@@ -765,6 +781,7 @@ Erstelle die One-Page zusätzlich als Word-Dokument zum Herunterladen, auf einer
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI sortiert die Rückmeldung der Gruppe in übernehmen, prüfen und verwerfen und macht daraus die One-Page Version 2.</li>
           <li>13:55 bis 14:15. Haben alle ihr Transkript?</li>
         </ul>
       </aside>
@@ -775,6 +792,7 @@ Erstelle die One-Page zusätzlich als Word-Dokument zum Herunterladen, auf einer
           <li>Geh zurück in deinen Chat vom Vormittag.</li>
           <li>Häng die Transkript-Datei im Chat an.</li>
           <li>Kopier den Prompt, füge ihn ein und schick ihn ab. Deine Bewertung der One-Page V1 ist schon eingesetzt.</li>
+          <li><strong>Während die KI arbeitet:</strong> Lies den Prompt in Ruhe mit. Dann weißt du, worauf sie achtet.</li>
           <li>Speichere das Word-Dokument als <strong>11 One-Page V2</strong>.</li>
           <li>Bewerte deine Version 2 unten.</li>
         </ol>
@@ -803,7 +821,7 @@ Erstelle die One-Page Version 2 als Word-Dokument zum Herunterladen, auf einer S
       <div class="bewertung" id="bewertung-c1" data-toc="tag-version2">
         <p class="bewertung-titel">Wie gut ist deine One-Page Version 2?</p>
         <p class="bewertung-frage">Hat die KI das Richtige aus der Rückmeldung übernommen und das andere weggelassen?</p>
-        <p class="bewertung-anleitung">Note anklicken, Kommentar schreiben. Beides steht dann automatisch im nächsten Prompt.</p>
+        <p class="bewertung-anleitung">Note anklicken und Kommentar schreiben, beides ist Pflicht. Bei einer guten Note reicht ‚passt‘. Bei 6 oder schlechter: Was stimmt nicht, worauf soll die KI achten?</p>
         <fieldset class="noten">
           <legend>Note</legend>
           <div class="noten-reihe"><label class="note"><input type="radio" name="tag-note-c1" value="1"><span>1</span></label><label class="note"><input type="radio" name="tag-note-c1" value="2"><span>2</span></label><label class="note"><input type="radio" name="tag-note-c1" value="3"><span>3</span></label><label class="note"><input type="radio" name="tag-note-c1" value="4"><span>4</span></label><label class="note"><input type="radio" name="tag-note-c1" value="5"><span>5</span></label><label class="note"><input type="radio" name="tag-note-c1" value="6"><span>6</span></label><label class="note"><input type="radio" name="tag-note-c1" value="8"><span>8</span></label><label class="note"><input type="radio" name="tag-note-c1" value="9"><span>9</span></label><label class="note"><input type="radio" name="tag-note-c1" value="10"><span>10</span></label></div>
@@ -822,6 +840,7 @@ Erstelle die One-Page Version 2 als Word-Dokument zum Herunterladen, auf einer S
       <aside class="notiz">
         <span class="notiz-kopf">Sprechnotiz</span>
         <ul>
+          <li><strong>Der Prompt in einem Satz:</strong> Die KI schreibt die Geschichte für dein Team in anderthalb Minuten und schlägt drei Schritte bis 10.12. vor.</li>
           <li>14:15 bis 14:30.</li>
         </ul>
       </aside>
@@ -829,6 +848,7 @@ Erstelle die One-Page Version 2 als Word-Dokument zum Herunterladen, auf einer S
         <p class="vorgehen-titel">So gehst du vor</p>
         <ol class="kreise">
           <li>Kopier den Prompt, füge ihn im selben Chat ein und schick ihn ab. Deine Bewertung der Version 2 ist schon eingesetzt.</li>
+          <li><strong>Während die KI arbeitet:</strong> Lies den Prompt in Ruhe mit. Dann weißt du, worauf sie achtet.</li>
           <li>Speichere das Word-Dokument als <strong>12 Geschichte und Commitment</strong>.</li>
           <li>Lies deine Geschichte einmal leise. Klingt sie nach dir? Wenn nicht, sag der KI im Chat, was sie ändern soll.</li>
           <li>Gleich liest du sie der Gruppe vor.</li>
@@ -869,13 +889,12 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
       </aside>
       <div class="buehne">
         <ol class="buehne-schritte">
+          <li><strong>Thomas startet die Aufnahme.</strong> Sie läuft bis zum Ende des Tages.</li>
           <li><strong>Du liest vor:</strong> deine Geschichte, so wie du sie deinem Team erzählen würdest. Zum Schluss: dein erster Schritt bis 10.12.</li>
           <li><strong>Die Gruppe:</strong> Was bleibt hängen? Ein, zwei Sätze, spontan.</li>
         </ol>
       </div>
-      <div class="mat-hinweis tag-hinweis">
-        <p><strong>Ab jetzt läuft eine Aufnahme bis zum Ende.</strong> Thomas fasst Geschichten und Rückmeldungen in seiner Mail nach dem Tag zusammen.</p>
-      </div>
+      <p class="tag-klein">Die Aufnahme läuft bis zum Ende. Thomas fasst Geschichten und Rückmeldungen in seiner Mail nach dem Tag zusammen.</p>
       <p class="erledigt"><label><input type="checkbox" data-merken="tag-erledigt-c3" data-toc="tag-erzaehlrunde"><span>Erledigt</span></label></p>
     </section>
 
@@ -894,11 +913,11 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
         <p class="buehne-satz">Reihum, eine Minute: Was war heute hilfreich? Was sollten wir verbessern?</p>
       </div>
       <h3>Wie es weitergeht</h3>
-      <ol class="kreise">
+      <ol class="kreise kreise-orange">
         <li><strong>Lass es sacken.</strong> Lies deine One-Page in ein paar Tagen noch einmal. Was stimmt immer noch?</li>
-        <li><strong>Sprich mit drei Kunden</strong> über die Hypothese aus Feld 3, bevor du sie deinem Team erzählst.</li>
+        <li><strong>Sprich mit drei Kunden.</strong> In Feld 3 deiner One-Page steht, welches Problem deine Zielgruppe vermutlich am meisten drückt. Das haben wir heute angenommen, nicht gefragt. Frag drei Kunden, ob es stimmt, bevor du darauf baust.</li>
         <li><strong>Leg dir ein Projekt an</strong> in deinem KI-Werkzeug und lade One-Page, Geschichte und Unterlagen hinein. So arbeitest du an deiner Strategie weiter, ohne von vorn anzufangen.</li>
-        <li><strong>Am 10. Dezember</strong> berichtest du in der Gruppe, was aus deinen drei Schritten geworden ist.</li>
+        <li><strong>Am 10. Dezember</strong> berichtest du in der Gruppe über dein Commitment: die drei Schritte mit Datum aus Feld 8 deiner One-Page (Dokument 12). Was hast du erledigt, was hast du gelernt?</li>
       </ol>
       <div class="mat-kasten-navy">
         <p><strong>Danke für diesen Tag.</strong> Diese Seite bleibt online. Alle Prompts kannst du jederzeit wieder nutzen. In den nächsten Tagen bekommst du von Thomas eine Mail mit der Zusammenfassung.</p>
@@ -1009,7 +1028,8 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
    st2026-11-name im localStorage dieses Browsers. Nichts wird
    verschickt. Ohne localStorage (privates Fenster, gesperrt) läuft
    die Seite normal weiter, die Häkchen bleiben dann nur bis zum
-   Neuladen. data-toc="id" setzt im Inhaltsverzeichnis ein ✓. */
+   Neuladen. data-toc="id" setzt im Inhaltsverzeichnis ein ✓, an
+   jedem Eintrag mit diesem Ziel (B: Slots 1 bis 5 und Slots 6 und 7). */
 (function () {
   var PRAEFIX = 'st2026-11-';
 
@@ -1028,10 +1048,11 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
   function tocSetzen(kasten) {
     var id = kasten.getAttribute('data-toc');
     if (!id) { return; }
-    var link = document.querySelector('.mat-toc a[href="#' + id + '"]');
-    if (!link) { return; }
-    var cls = link.className.replace(/\s?fertig\b/g, '');
-    link.className = kasten.checked ? cls + ' fertig' : cls;
+    var links = document.querySelectorAll('.mat-toc a[href="#' + id + '"]');
+    for (var j = 0; j < links.length; j++) {
+      var cls = links[j].className.replace(/\s?fertig\b/g, '');
+      links[j].className = kasten.checked ? cls + ' fertig' : cls;
+    }
   }
 
   var kaesten = document.querySelectorAll('input[data-merken]');
@@ -1054,9 +1075,10 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
    des nächsten Abschnitts (Spans mit data-note="KZ" bzw.
    data-kommentar="KZ"), solange nichts gewählt ist „‹deine Note›“
    bzw. „‹dein Kommentar›“. Der Kopierknopf mit data-bewertung="KZ"
-   kopiert erst, wenn eine Note gewählt ist. Leerer Kommentar =
-   „kein Kommentar“. Mit Note bekommt der Abschnitt im
-   Inhaltsverzeichnis sein ✓ (data-toc am Kasten).
+   kopiert erst, wenn eine Note gewählt und ein Kommentar
+   eingetragen ist (Teil 2c: Kommentar ist Pflicht, Leerzeichen
+   allein zählen nicht). Mit Note und Kommentar bekommt der
+   Abschnitt im Inhaltsverzeichnis sein ✓ (data-toc am Kasten).
    Speicher nur im Browser (localStorage, Präfix st2026-11-tag-,
    Schlüssel note-KZ und kommentar-KZ). Kein Versand.
    ============================================================ */
@@ -1108,7 +1130,16 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
     var k = glatt(feld.value);
     setzeText(alle('[data-note="' + kz + '"]'), note || LEER_NOTE);
     setzeText(alle('[data-kommentar="' + kz + '"]'), k || LEER_KOMMENTAR);
-    tocSetzen(kasten, !!note);
+    var fertig = !!note && !!k;
+    tocSetzen(kasten, fertig);
+    /* Ist beides da, verschwindet ein alter Hinweis am Kopierknopf */
+    if (fertig) {
+      var knoepfe = alle('.kopieren[data-bewertung="' + kz + '"]');
+      for (var m = 0; m < knoepfe.length; m++) {
+        var ml = knoepfe[m].parentNode.querySelector('.kopier-meldung');
+        if (ml) { ml.textContent = ''; }
+      }
+    }
   }
 
   function kastenEinrichten(kasten) {
@@ -1122,11 +1153,6 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
       noten[i].addEventListener('change', function () {
         schreiben('note-' + kz, this.value);
         anzeigen(kz);
-        var meldungen = alle('.kopieren[data-bewertung="' + kz + '"]');
-        for (var m = 0; m < meldungen.length; m++) {
-          var ml = meldungen[m].parentNode.querySelector('.kopier-meldung');
-          if (ml) { ml.textContent = ''; }
-        }
       });
     }
     feld.value = lesen('kommentar-' + kz);
@@ -1148,15 +1174,16 @@ Erstelle „Meine Geschichte“ und das Commitment zusammen als Word-Dokument zu
 
     knopf.addEventListener('click', function () {
       var note = gewaehlteNote(kasten);
-      if (!note) {
-        if (meldung) { meldung.textContent = 'Bitte zuerst bei ' + name + ' deine Note wählen.'; }
+      var kommentar = glatt(feld.value);
+      if (!note || !kommentar) {
+        if (meldung) { meldung.textContent = 'Bitte zuerst bei ' + name + ' Note und Kommentar eintragen.'; }
         return;
       }
       if (meldung) { meldung.textContent = ''; }
       /* Kopie des Prompts mit endgültigen Werten, Anzeige bleibt */
       var kopie = pre.cloneNode(true);
       setzeText(kopie.querySelectorAll('[data-note]'), note);
-      setzeText(kopie.querySelectorAll('[data-kommentar]'), glatt(feld.value) || 'kein Kommentar');
+      setzeText(kopie.querySelectorAll('[data-kommentar]'), kommentar);
       window.matKopieren(knopf, kopie.textContent);
     });
   }
