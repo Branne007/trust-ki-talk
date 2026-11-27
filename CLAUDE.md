@@ -69,3 +69,7 @@ September auf der Bestätigungsseite falsche Erfolge gemeldet.
   Das bleibt so.
 - Termine bis 15.01.2027 und weiter stehen fest verdrahtet im Markup. Wer
   Termine ändert, muss auch die Termin-Seite im Website-Repo anfassen.
+
+## Bilder mit Personen
+
+Wird ein Bild beschnitten (`object-fit: cover`, `background-size: cover`, feste Höhe), müssen alle Köpfe vollständig und mit Luft nach oben sichtbar bleiben. Gekürzt wird unten, nie oben. Standard: `object-position: center top` bzw. `background-position: center top`, bei Bedarf Prozentwert. Jedes neue oder geänderte Bild bei 1440, 840 und 390 px prüfen.
