@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  ============================================================
+  TRUST KI-Talk · Materialseite Dezember 2026 · v1 (11.12.)
+  Vorlage: material/2026-11/index.html (Freischaltung, Präsentation)
+  Stufen: 0 Start · 1 Warum · 2 Zeigen · 3 Rückblick · 4 Richtung
+          5 Fragen · 6 Wie es weitergeht · 99 Quellen
+  ?moderator → Steuerleiste + Sprechnotizen · ?alles → alles offen
+  NEU: Grafiken als HTML/CSS (Fahrplan, Zahlkasten, Regeln,
+  Bilanz, Weglassen/Wollen), Countdown-Uhren für die drei Runden.
+  Gerüst: Projekt-Dokument KI-Talk-2026-12-Geruest-v2.md
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material · Jahresgespräch mit der KI · TRUST KI-Talk</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../material.css?v=2026-12-07">
+<link rel="icon" href="../../bilder/TRUST-Signet-512px.png">
+<script>
+(function () {
+  if (!/[?&]alles\b/.test(window.location.search)) {
+    document.documentElement.className += ' stufen-aktiv praesentation';
+  }
+})();
+</script>
+<style>
+/* ---------- Dezember: eigene Bausteine, Präfix dz- ---------- */
+
+/* Fahrplan: vier Stationen */
+.dz-fahrplan { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; counter-reset: fp; }
+.dz-fahrplan li { position: relative; margin: 0; padding: 0.9rem 0.8rem 0.8rem; border: 2px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); }
+.dz-fahrplan li::after { content: "›"; position: absolute; right: -0.6rem; top: 50%; transform: translateY(-50%); color: var(--color-graylight); font-size: 1.4rem; font-weight: 700; }
+.dz-fahrplan li:last-child::after { content: none; }
+.dz-fahrplan .fp-nr { display: block; font-size: 0.95rem; font-weight: 700; color: var(--color-gray); letter-spacing: 0.04em; text-transform: uppercase; }
+.dz-fahrplan strong { display: block; font-size: 1.35rem; line-height: 1.15; color: var(--color-navy); }
+.mat-section .dz-fahrplan li span.fp-sub { display: block; font-size: 1.02rem; color: var(--color-gray); }
+.dz-fahrplan .fp-du { display: inline-block; margin-top: 0.45rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-bg-warm); color: var(--color-orange-dark); font-size: 0.92rem; font-weight: 700; }
+.dz-fahrplan li.ist { border-color: var(--color-orange); background: var(--color-bg-warm); }
+.dz-fahrplan li.ist .fp-nr { color: var(--color-orange-dark); }
+.dz-fahrplan li.war { opacity: 0.55; }
+.dz-fahrplan.klein li { padding: 0.5rem 0.6rem; }
+.dz-fahrplan.klein strong { font-size: 1.1rem; }
+.dz-fahrplan.klein .fp-sub, .dz-fahrplan.klein .fp-du { display: none !important; }
+@media (max-width: 640px) {
+  .dz-fahrplan { grid-template-columns: repeat(2, 1fr); }
+  .dz-fahrplan li::after { content: none; }
+}
+
+/* Gegenüberstellung zwei Spalten */
+.dz-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.5rem 0; }
+.dz-karte { padding: 1.1rem 1.2rem; border-radius: var(--radius-md); border: 2px solid var(--color-border); background: var(--color-white); }
+.dz-karte.navy { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
+.dz-karte.orange { background: var(--color-bg-warm); border-color: var(--color-orange); }
+.mat-section .dz-karte p, .mat-section .dz-karte li { margin: 0 0 0.35rem; font-size: 1.12rem; }
+.mat-section .dz-karte.navy p, .mat-section .dz-karte.navy li { color: var(--color-white); }
+.dz-karte-titel { display: block; margin-bottom: 0.5rem; font-size: 1.3rem; font-weight: 700; }
+.dz-karte ul { margin: 0; padding-left: 1.1rem; }
+.dz-karte .gross { display: block; font-size: 2.6rem; font-weight: 700; line-height: 1; margin: 0.2rem 0 0.4rem; }
+.dz-karte.navy .gross { color: var(--color-orange); }
+.dz-karte.orange .gross { color: var(--color-orange-dark); }
+@media (max-width: 640px) { .dz-zwei { grid-template-columns: 1fr; } }
+
+/* Zahlkasten */
+.dz-zahl { display: flex; align-items: center; gap: 1.4rem; margin: 1.5rem 0; padding: 1.3rem 1.5rem; border-radius: var(--radius-md); background: var(--color-navy); color: var(--color-white); }
+.dz-zahl-wert { flex: 0 0 auto; font-size: clamp(3.4rem, 7vw, 5rem); font-weight: 700; line-height: 1; color: var(--color-orange); }
+.mat-section .dz-zahl p { margin: 0; font-size: 1.2rem; color: var(--color-white); }
+.mat-section .dz-zahl .quelle { margin-top: 0.4rem; font-size: 0.95rem; opacity: 0.75; }
+
+/* Drei Regeln */
+.dz-regeln { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; counter-reset: regel; }
+.mat-section .dz-regeln li { margin: 0; padding: 1rem 1rem 1.1rem; border-radius: var(--radius-md); background: var(--color-bg); border-top: 5px solid var(--color-orange); font-size: 1.12rem; counter-increment: regel; }
+.dz-regeln li::before { content: counter(regel); display: block; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--color-orange); margin-bottom: 0.35rem; }
+.dz-regeln strong { display: block; font-size: 1.25rem; color: var(--color-navy); margin-bottom: 0.2rem; }
+@media (max-width: 640px) { .dz-regeln { grid-template-columns: 1fr; } }
+
+/* Gesprächsverlauf (Demo) */
+.dz-dialog { margin: 1.5rem 0; padding: 0; list-style: none; }
+.mat-section .dz-dialog li { max-width: 85%; margin: 0 0 0.55rem; padding: 0.6rem 0.9rem; border-radius: 14px; font-size: 1.1rem; }
+.dz-dialog .ki { background: var(--color-bg); border: 1px solid var(--color-border); }
+.dz-dialog .du { margin-left: auto !important; background: var(--color-navy); color: var(--color-white); }
+.dz-dialog .wer { display: block; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+.dz-dialog .ki.stark { border: 2px solid var(--color-orange); background: var(--color-bg-warm); }
+
+/* Runde mit Countdown */
+.dz-runde { margin: 1.75rem 0 1rem; padding: 1.1rem 1.25rem; border: 2px dashed var(--color-orange); border-radius: var(--radius-md); background: var(--color-white); }
+.dz-runde-kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.mat-section .dz-runde-titel { margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--color-navy); }
+.mat-section .dz-runde-titel small { display: block; font-size: 1rem; font-weight: 500; color: var(--color-orange-dark); text-transform: uppercase; letter-spacing: 0.05em; }
+.mat-section .dz-runde-auftrag { margin: 0.6rem 0 0; font-size: 1.15rem; }
+.dz-uhr { display: inline-flex; align-items: center; gap: 0.5rem; }
+.dz-uhr-zeit { min-width: 4.6rem; padding: 0.25rem 0.6rem; border-radius: var(--radius-sm); background: var(--color-navy); color: var(--color-white); font-size: 1.9rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.dz-uhr.laeuft .dz-uhr-zeit { background: var(--color-orange); }
+.dz-uhr.ende .dz-uhr-zeit { background: var(--color-orange-dark); }
+.dz-uhr button { padding: 0.35rem 0.75rem; border: 2px solid var(--color-navy); border-radius: var(--radius-sm); background: var(--color-white); color: var(--color-navy); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+
+/* Bilanz-Schema */
+.dz-bilanz { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin: 1.25rem 0; }
+.dz-bilanz > div { padding: 0.9rem 1rem; border-radius: var(--radius-sm); border-left: 6px solid var(--color-navy); background: var(--color-bg); }
+.dz-bilanz > div.o { border-left-color: var(--color-orange); background: var(--color-bg-warm); }
+.dz-bilanz > div.breit { grid-column: 1 / -1; }
+.mat-section .dz-bilanz p { margin: 0; font-size: 1.08rem; }
+.dz-bilanz b { display: block; font-size: 1.2rem; color: var(--color-navy); }
+@media (max-width: 640px) { .dz-bilanz { grid-template-columns: 1fr; } }
+
+/* Erst weglassen, dann wollen */
+.dz-wegwill { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 0.6rem; margin: 1.5rem 0; }
+.dz-wegwill .pfeil { align-self: center; font-size: 2.4rem; font-weight: 700; color: var(--color-orange); }
+.dz-wegwill .weg li { text-decoration: line-through; text-decoration-color: var(--color-orange); text-decoration-thickness: 2px; color: var(--color-gray); }
+@media (max-width: 640px) { .dz-wegwill { grid-template-columns: 1fr; } .dz-wegwill .pfeil { transform: rotate(90deg); justify-self: center; } }
+
+.mat-section blockquote.dz-zitat { margin: 1.5rem 0; padding: 0.4rem 0 0.4rem 1.2rem; border-left: 6px solid var(--color-navy); font-size: clamp(1.35rem, 2.3vw, 1.65rem); font-style: italic; line-height: 1.3; color: var(--color-navy); }
+.dz-zitat small { display: block; margin-top: 0.4rem; font-size: 1rem; font-style: normal; color: var(--color-gray); }
+
+/* Zitatband */
+.dz-band { margin: 2rem 0 0.5rem; padding: 1.2rem 1.5rem; border-radius: var(--radius-md); background: var(--color-orange); color: var(--color-white); }
+.mat-section .dz-band p { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.25; color: var(--color-white); }
+.mat-section .dz-band .von { margin-top: 0.4rem; font-size: 1rem; font-weight: 500; opacity: 0.9; }
+
+/* Vorlage Jahresbilanz */
+.dz-vorlage { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1.25rem 0; }
+.dz-vorlage > div { min-height: 6.5rem; padding: 0.75rem 0.9rem; border: 2px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); }
+.dz-vorlage > div.breit { grid-column: 1 / -1; }
+.dz-vorlage b { display: block; font-size: 1.1rem; color: var(--color-navy); }
+.mat-section .dz-vorlage p { margin: 0.2rem 0 0; font-size: 0.98rem; color: var(--color-gray); }
+@media (max-width: 640px) { .dz-vorlage { grid-template-columns: 1fr; } }
+
+.dz-entwurf { margin: 0; padding: 0.5rem 1rem; background: #fff3cd; color: #6b4e00; font-size: 1rem; text-align: center; }
+@media print { .dz-uhr button, .dz-entwurf { display: none; } }
+</style>
+</head>
+<body>
+
+
+<a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
+
+<header class="site-header mat-header">
+  <div class="container header-inner">
+    <a class="brand-logo" href="https://ki-talk.trust-unternehmer.de">
+      <img src="../../bilder/TRUST-Hauptlogo-horizontal.svg" alt="TRUST Unternehmer. Nicht allein.">
+    </a>
+  </div>
+</header>
+
+<section class="mat-hero">
+  <div class="container">
+    <span class="kicker">TRUST KI-Talk · Material</span>
+    <h1>Jahresgespräch mit der KI</h1>
+    <p class="mat-datum">Freitag, 11. Dezember 2026 · mit Thomas Brandenburger</p>
+    <p class="mat-intro">Rückblick 2026, Richtung 2027. Die KI fragt, du antwortest, am Ende steht deine Jahresbilanz. Die Abschnitte erscheinen nacheinander, so wie wir sie im Talk durchgehen. Danach steht hier alles: die Prompts zum Kopieren, die Vorlage und die Quellen. Die Seite bleibt online.</p>
+  </div>
+</section>
+
+<div class="container mat-layout">
+
+  <nav class="mat-toc" aria-label="Inhalt dieser Seite">
+    <h2>Inhalt</h2>
+    <ol>
+      <li data-stufe="0"><a href="#start"><span></span>So läuft die Stunde</a></li>
+      <li data-stufe="1"><a href="#warum"><span>1</span>Das Gespräch, das dir keiner führt</a></li>
+      <li data-stufe="2"><a href="#zeigen"><span>2</span>Die KI als Interviewer</a></li>
+      <li data-stufe="3"><a href="#rueckblick"><span>3</span>Rückblick: Was hat getragen?</a></li>
+      <li data-stufe="4"><a href="#richtung"><span>4</span>Richtung 2027</a></li>
+      <li data-stufe="5"><a href="#fragen"><span></span>Deine Fragen</a></li>
+      <li data-stufe="6"><a href="#weiter"><span>5</span>Wie es weitergeht</a></li>
+      <li data-stufe="99"><a href="#quellen"><span>6</span>Quellen</a></li>
+    </ol>
+  </nav>
+
+  <main id="inhalt" class="mat-content">
+
+    <!-- Stufe 0 · Start -->
+    <section class="mat-section" id="start" data-stufe="0">
+      <h2>So läuft die Stunde</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li><strong>Erster Satz:</strong> Aufzeichnung ansagen, wie im November. Link zur Seite steht schon im Chat.</li>
+          <li>Fahrplan zeigen: „Wir gehen von euch zu euch selbst, vom Rückblick zur Richtung. Drei kurze Runden, keine länger als vier Minuten.“</li>
+          <li>Alles in <strong>einem</strong> Chat. Spracheingabe an, Handy daneben geht auch.</li>
+          <li>Stichworte im Chat abwarten, vier, fünf vorlesen. „Das ist euer 2026.“</li>
+        </ul>
+      </aside>
+
+      <ol class="dz-fahrplan">
+        <li><span class="fp-nr">Station 1</span><strong>Warum</strong><span class="fp-sub">Keiner fragt dich</span></li>
+        <li><span class="fp-nr">Station 2</span><strong>Zeigen</strong><span class="fp-sub">Die KI als Interviewer</span></li>
+        <li><span class="fp-nr">Station 3</span><strong>Rückblick</strong><span class="fp-sub">Was hat getragen?</span><span class="fp-du">2 Runden für dich</span></li>
+        <li><span class="fp-nr">Station 4</span><strong>Richtung</strong><span class="fp-sub">Was zählt 2027?</span><span class="fp-du">1 Runde für dich</span></li>
+      </ol>
+
+      <ul class="stichworte kurz">
+        <li>Alles in einem Chat, Prompt für Prompt</li>
+        <li>Spracheingabe: Reden geht schneller als Tippen</li>
+      </ul>
+      <div class="mat-ablauf lesetext">
+        <p><strong>So machst du mit:</strong> Öffne dein KI-Werkzeug und starte <strong>einen neuen Chat</strong>. Alle drei Prompts schickst du nacheinander in denselben Chat, denn die KI soll sich an deine Antworten erinnern. Wenn dein Werkzeug eine Spracheingabe hat, nutz sie: Reden geht schneller als Tippen, und es kommt ehrlicher heraus. Wer kein KI-Werkzeug hat, schaut zu und macht es später mit dem Workbook.</p>
+      </div>
+      <div class="mat-hinweis">
+        <p><strong>Bevor du etwas eingibst:</strong> Rollen statt Namen („mein Leiter Produktion“, nicht „Herr Müller“). Keine Zahlen und keine Details, die niemand außerhalb deines Betriebs sehen soll. Wenn dein Betrieb ein KI-Werkzeug freigegeben hat, nimm das.</p>
+      </div>
+      <div class="leitfrage">
+        <span class="leitfrage-kicker">Zum Einstieg in den Chat</span>
+        <p>Wer bist du, aus welchem Betrieb, und was sind deine drei Stichworte zu 2026?</p>
+      </div>
+    </section>
+
+    <!-- Stufe 1 · Warum -->
+    <section class="mat-section" id="warum" data-stufe="1">
+      <h2><span class="mat-nr">1</span>Das Jahresgespräch, das dir keiner führt</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>„Wer von euch führt im Januar oder Februar Jahresgespräche mit Mitarbeitern?“ Und: „Wer führt eins mit euch?“</li>
+          <li>Als Unternehmer fragt dich keiner. Also bleibt der Rückblick aus, und 2027 wird mit den Vorsätzen von 2026 geplant.</li>
+          <li>Studie: Neue Mitarbeiter im Kundenservice, 15 Minuten am Ende jedes Schulungstags nachdenken und zwei Erkenntnisse aufschreiben: rund 23 % besser im Abschlusstest. Nicht mehr üben, sondern nachdenken.</li>
+          <li>Eigene Erfahrung: Wann hast du dich selbst zuletzt ernsthaft befragt? Was kam dabei heraus?</li>
+          <li>Übergang: „Wenn dir keiner die Fragen stellt, lass sie dir stellen.“</li>
+        </ul>
+      </aside>
+
+      <div class="dz-zwei">
+        <div class="dz-karte">
+          <span class="dz-karte-titel">Deine Mitarbeiter</span>
+          <ul>
+            <li>Jahresgespräch mit dir</li>
+            <li>Rückblick und Ziele</li>
+            <li>Jemand fragt nach</li>
+          </ul>
+        </div>
+        <div class="dz-karte navy">
+          <span class="dz-karte-titel">Du</span>
+          <span class="gross">?</span>
+          <p>Kein Vorgesetzter, kein Termin, keiner fragt nach.</p>
+        </div>
+      </div>
+
+      <div class="dz-zahl">
+        <span class="dz-zahl-wert">23 %</span>
+        <div>
+          <p>besser im Abschlusstest waren neue Mitarbeiter, die am Ende jedes Schulungstags 15 Minuten über das Gelernte nachdachten und zwei Erkenntnisse aufschrieben.</p>
+          <p class="quelle">Di Stefano u. a., „Learning by Thinking“, Harvard Business School</p>
+        </div>
+      </div>
+
+      <div class="lesetext">
+        <p>Mit deinen Mitarbeitern führst du Jahresgespräche. Mit dir selbst führt sie keiner, denn als Unternehmer hast du niemanden, der dir diese Fragen stellt. Also bleibt der Rückblick meist aus, und das neue Jahr wird mit den Vorsätzen des alten geplant.</p>
+        <p>Dabei lohnt sich das Nachdenken nachweislich. In einem Feldversuch mit neuen Mitarbeitern im Kundenservice schnitten diejenigen, die sich am Ende jedes Schulungstags eine Viertelstunde Zeit zum Nachdenken nahmen, im Abschlusstest deutlich besser ab als die, die nur weiter übten.</p>
+      </div>
+      <p class="merksatz">Wenn dir keiner die Fragen stellt, lass sie dir stellen.</p>
+    </section>
+
+    <!-- Stufe 2 · Zeigen -->
+    <section class="mat-section" id="zeigen" data-stufe="2">
+      <h2><span class="mat-nr">2</span>Die KI als Interviewer</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>Kern: <strong>Die KI soll nicht schreiben, sie soll fragen.</strong> Wer „Schreib mir meine Ziele für 2027“ eingibt, bekommt Ziele für irgendwen.</li>
+          <li>Die drei Regeln stehen im Prompt. Ohne Regel 2 lobt die KI jede Antwort.</li>
+          <li><strong>Live in Langdock:</strong> neuer Chat, Prompt 1 mit dem Beispiel-Unternehmer, per Spracheingabe die erste Nachfrage beantworten. Zeigen: Die zweite Frage ist besser als die erste.</li>
+          <li>Übergang: „Jetzt ihr. Vier Minuten.“</li>
+        </ul>
+      </aside>
+
+      <ol class="dz-regeln">
+        <li><strong>Eine Frage nach der anderen</strong>Nicht zehn Fragen auf einmal, sondern ein Gespräch.</li>
+        <li><strong>Nachfragen statt loben</strong>Woran machst du das fest? Was war dein Anteil?</li>
+        <li><strong>Erst am Ende auswerten</strong>Erst zuhören, dann zusammenfassen.</li>
+      </ol>
+
+      <h3>So klingt das</h3>
+      <ul class="dz-dialog" aria-label="Beispiel für ein Interview">
+        <li class="du"><span class="wer">Du</span>Getragen hat 2026 der Großauftrag im Frühjahr. Und mein Leiter Produktion.</li>
+        <li class="ki"><span class="wer">KI</span>Was genau hat dein Leiter Produktion gemacht, das sonst niemand gemacht hätte?</li>
+        <li class="du"><span class="wer">Du</span>Er hat im Sommer die Engpässe abgefangen, während ich Schweißer gesucht habe.</li>
+        <li class="ki stark"><span class="wer">KI</span>Weiß er, dass du das so siehst?</li>
+      </ul>
+
+      <div class="lesetext">
+        <p>Die meisten nutzen die KI als Schreiber: „Schreib mir meine Ziele für 2027.“ Heraus kommen Ziele für irgendwen. Heute drehen wir die Rollen um. Die KI stellt die Fragen, du antwortest. Damit das funktioniert, braucht sie drei Regeln, und die stehen im Prompt.</p>
+      </div>
+      <p class="merksatz">Die KI fragt dort nach, wo du sonst weiterredest.</p>
+    </section>
+
+    <!-- Stufe 3 · Rückblick -->
+    <section class="mat-section mat-highlight" id="rueckblick" data-stufe="3">
+      <h2><span class="mat-nr">3</span>Rückblick: Was hat 2026 getragen?</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>Runde 1: Prompt kopieren, orange Stellen durch eigene ersetzen oder einfach einsprechen. Uhr starten. „Mikro aus, ich bin da, wenn etwas hakt.“</li>
+          <li>Nach 2 Min. kurz: „Wer schon die erste Nachfrage hat, antwortet einfach.“</li>
+          <li>Runde 2: „Bilanz“ in denselben Chat. Uhr 3 Min.</li>
+          <li>Austausch: zwei, drei bitten. „Welches Muster hat dich überrascht?“ Wer nichts sagen will, schreibt in den Chat.</li>
+          <li>Hinweis: Die Muster sind Vermutungen. Die KI kennt nur, was ihr gesagt habt.</li>
+        </ul>
+      </aside>
+
+      <ol class="dz-fahrplan klein" aria-label="Fahrplan, Station 3">
+        <li class="war"><span class="fp-nr">1</span><strong>Warum</strong></li>
+        <li class="war"><span class="fp-nr">2</span><strong>Zeigen</strong></li>
+        <li class="ist"><span class="fp-nr">3</span><strong>Rückblick</strong></li>
+        <li><span class="fp-nr">4</span><strong>Richtung</strong></li>
+      </ol>
+
+      <div class="dz-runde">
+        <div class="dz-runde-kopf">
+          <p class="dz-runde-titel"><small>Runde 1 · für dich</small>Das Kurzinterview</p>
+          <span class="dz-uhr" data-sekunden="240"><span class="dz-uhr-zeit">4:00</span><button type="button" class="uhr-start">Start</button><button type="button" class="uhr-null" aria-label="Zurücksetzen">↺</button></span>
+        </div>
+        <p class="dz-runde-auftrag">Prompt 1 kopieren, deine drei Stichworte und Antworten einsetzen oder einsprechen. Die KI stellt dir zwei Nachfragen.</p>
+      </div>
+
+      <p class="legende lesetext">Orange markiert = Beispiel. Ersetze diese Stellen durch deine eigenen Angaben.</p>
+      <div class="prompt">
+        <div class="prompt-kopf"><strong>Prompt 1 · Das Kurzinterview</strong><span class="prompt-knoepfe"><button type="button" class="ansehen" aria-expanded="false">Ansehen</button><button type="button" class="kopieren" data-ziel="p-interview">Kopieren</button></span></div>
+<pre id="p-interview">Führe mit mir ein kurzes Jahresgespräch über mein Jahr 2026, so wie ein guter
+Vorgesetzter es mit einem Mitarbeiter führt.
+Ich bin <mark class="beispiel">Geschäftsführer eines Metallbaubetriebs mit 40 Mitarbeitern</mark>.
+
+Meine drei Stichworte zu 2026: <mark class="beispiel">Großauftrag, Fachkräfte, Hallenneubau verschoben</mark>
+Was 2026 getragen hat: <mark class="beispiel">der Großauftrag im Frühjahr und mein Leiter Produktion</mark>
+Was mehr Kraft gekostet hat, als es gebracht hat: <mark class="beispiel">neun Monate Suche nach zwei Schweißern, am Ende eine Einstellung</mark>
+Was ich heute nicht mehr neu anfangen würde: <mark class="beispiel">den Monatsbericht, den ich selbst zusammenstelle und den keiner liest</mark>
+
+So gehst du vor:
+- Stell mir genau zwei Nachfragen, eine nach der anderen. Warte jeweils auf meine Antwort.
+- Frag dort nach, wo ich allgemein bleibe oder es mir zu leicht mache.
+- Keine Ratschläge, keine Bewertung, kein Lob. Kurze Fragen, Du-Form.
+- Nach meiner zweiten Antwort schreibst du nur: „Schreib Bilanz für die Auswertung.“</pre>
+      </div>
+
+      <div class="dz-runde">
+        <div class="dz-runde-kopf">
+          <p class="dz-runde-titel"><small>Runde 2 · für dich</small>Deine Bilanz</p>
+          <span class="dz-uhr" data-sekunden="180"><span class="dz-uhr-zeit">3:00</span><button type="button" class="uhr-start">Start</button><button type="button" class="uhr-null" aria-label="Zurücksetzen">↺</button></span>
+        </div>
+        <p class="dz-runde-auftrag">Prompt 2 in denselben Chat. Die KI fasst zusammen, was sie gehört hat.</p>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-kopf"><strong>Prompt 2 · Bilanz (selber Chat)</strong><span class="prompt-knoepfe"><button type="button" class="ansehen" aria-expanded="false">Ansehen</button><button type="button" class="kopieren" data-ziel="p-bilanz">Kopieren</button></span></div>
+<pre id="p-bilanz">Bilanz. Werte unser Gespräch aus, kurz:
+1. Was 2026 getragen hat: drei Punkte, jeweils mit meinen eigenen Worten belegt.
+2. Ein Muster, das in meinen Antworten mehrfach vorkam. Formuliere es als Vermutung,
+   die ich prüfen soll.
+3. Ein blinder Fleck: Wo passt etwas, das ich gesagt habe, nicht zusammen?
+4. Was ich 2027 nicht mehr tun sollte: höchstens drei Punkte.
+Erfinde nichts, was ich nicht gesagt habe. Keine Einleitung.</pre>
+      </div>
+
+      <h3>Das bekommst du zurück</h3>
+      <div class="dz-bilanz">
+        <div><b>Was getragen hat</b><p>Drei Punkte, mit deinen Worten belegt</p></div>
+        <div class="o"><b>Was du nicht mehr tust</b><p>Höchstens drei Punkte</p></div>
+        <div><b>Ein Muster</b><p>Als Vermutung, die du prüfst</p></div>
+        <div class="o"><b>Ein blinder Fleck</b><p>Wo deine Antworten nicht zusammenpassen</p></div>
+      </div>
+
+      <div class="leitfrage">
+        <span class="leitfrage-kicker">Frage an dich</span>
+        <p>Welches Muster hat dich überrascht?</p>
+      </div>
+      <div class="lesetext">
+        <p>Die Muster sind Vermutungen, keine Diagnose. Die KI kennt nur das, was du ihr in ein paar Minuten gesagt hast. Gerade deshalb lohnt der Blick: Wenn ihr etwas auffällt, das du selbst so nie formuliert hättest, ist das der Punkt, an dem du weiterdenkst.</p>
+      </div>
+      <p class="merksatz">Ein Rückblick ist erst fertig, wenn klar ist, was du nicht mehr tust.</p>
+    </section>
+
+    <!-- Stufe 4 · Richtung -->
+    <section class="mat-section" id="richtung" data-stufe="4">
+      <h2><span class="mat-nr">4</span>Richtung 2027: Erst weglassen, dann wollen</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>Malik, „systematische Müllabfuhr“: Was würden wir heute nicht mehr neu beginnen, wenn wir es nicht schon täten? Für Abläufe jährlich, einmal im Jahr auch für sich selbst.</li>
+          <li>Die meisten setzen sich Ziele obendrauf. Jedes neue Vorhaben braucht Zeit, die irgendwo herkommen muss.</li>
+          <li>Runde 3: höchstens drei Vorhaben, Uhr 4 Min. Bei Zeitnot: nur zeigen.</li>
+          <li>Ein, zwei berichten lassen: „Welches Vorhaben hat die KI gestrichen?“</li>
+          <li><strong>Brücke Januar:</strong> „Am 15. Januar machen wir aus diesen Vorhaben Ziele, die im März noch gelten, und bringen sie ins Team.“</li>
+        </ul>
+      </aside>
+
+      <ol class="dz-fahrplan klein" aria-label="Fahrplan, Station 4">
+        <li class="war"><span class="fp-nr">1</span><strong>Warum</strong></li>
+        <li class="war"><span class="fp-nr">2</span><strong>Zeigen</strong></li>
+        <li class="war"><span class="fp-nr">3</span><strong>Rückblick</strong></li>
+        <li class="ist"><span class="fp-nr">4</span><strong>Richtung</strong></li>
+      </ol>
+
+      <blockquote class="dz-zitat">Was würden wir heute nicht mehr neu beginnen, wenn wir es nicht schon täten?<br><small>Die Frage hinter Fredmund Maliks „systematischer Müllabfuhr“</small></blockquote>
+
+      <div class="dz-wegwill">
+        <div class="dz-karte weg">
+          <span class="dz-karte-titel">Weglassen</span>
+          <ul>
+            <li>Monatsbericht, den keiner liest</li>
+            <li>Jede Bewerbung selbst sichten</li>
+            <li>Hallenneubau „irgendwann“</li>
+          </ul>
+        </div>
+        <span class="pfeil" aria-hidden="true">›</span>
+        <div class="dz-karte orange">
+          <span class="dz-karte-titel">Wollen 2027</span>
+          <ul>
+            <li>Nachfolge Leiter Produktion vorbereiten</li>
+            <li>Hallenneubau: Ja oder Nein bis Juni</li>
+            <li>Eigene Schweißer ausbilden</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dz-runde">
+        <div class="dz-runde-kopf">
+          <p class="dz-runde-titel"><small>Runde 3 · für dich</small>Deine Vorhaben abklopfen</p>
+          <span class="dz-uhr" data-sekunden="240"><span class="dz-uhr-zeit">4:00</span><button type="button" class="uhr-start">Start</button><button type="button" class="uhr-null" aria-label="Zurücksetzen">↺</button></span>
+        </div>
+        <p class="dz-runde-auftrag">Höchstens drei Vorhaben für 2027 in denselben Chat. Die KI klopft sie ab, kritisch, nicht freundlich.</p>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-kopf"><strong>Prompt 3 · Richtung 2027 (selber Chat)</strong><span class="prompt-knoepfe"><button type="button" class="ansehen" aria-expanded="false">Ansehen</button><button type="button" class="kopieren" data-ziel="p-richtung">Kopieren</button></span></div>
+<pre id="p-richtung">Meine Vorhaben für 2027:
+<mark class="beispiel">1. Nachfolge für meinen Leiter Produktion vorbereiten</mark>
+<mark class="beispiel">2. Hallenneubau entscheiden</mark>
+<mark class="beispiel">3. Eigene Schweißer ausbilden</mark>
+
+Klopf sie ab, als kritischer Sparringspartner, nicht als Coach, der mir recht gibt:
+1. Passen sie zu dem, was 2026 getragen hat? Oder schiebe ich etwas zum zweiten Mal
+   vor mir her?
+2. Sind es zu viele für das, was ich über meine Zeit und Kraft gesagt habe?
+3. Was muss ich dafür aufgeben? Nimm die Liste „nicht mehr tun“.
+4. Woran merke ich Ende März, dass ich auf dem Weg bin? Ein Zeichen je Vorhaben.
+Kurz, ohne Einleitung.</pre>
+      </div>
+
+      <div class="leitfrage">
+        <span class="leitfrage-kicker">Frage an dich</span>
+        <p>Welches Vorhaben hat die KI dir am stärksten in Frage gestellt?</p>
+      </div>
+
+      <div class="mat-tipp">
+        <p><strong>Am 15. Januar geht es weiter:</strong> Dann machen wir aus diesen Vorhaben Ziele, die im März noch gelten, und bringen sie ins Team. Heb dir den Chat auf.</p>
+      </div>
+
+      <div class="dz-band">
+        <p>Ein Ziel für 2027 ist erst gut, wenn klar ist, was du dafür hinter dir lässt.</p>
+      </div>
+    </section>
+
+    <!-- Stufe 5 · Fragen -->
+    <section class="mat-section" id="fragen" data-stufe="5">
+      <h2>Deine Fragen</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz</span>
+        <ul>
+          <li>Mindestens 10 Minuten.</li>
+          <li>Chatfrage stellen, Antworten sammeln, zwei, drei aufgreifen.</li>
+          <li>Was offen bleibt: „Beantworte ich im Workbook.“</li>
+        </ul>
+      </aside>
+      <div class="leitfrage">
+        <span class="leitfrage-kicker">Frage an dich</span>
+        <p>Welche Frage der KI war heute die unbequemste?</p>
+      </div>
+      <p class="lesetext">Schreib deine Frage in den Chat oder melde dich. Was wir heute nicht schaffen, beantworte ich im Workbook.</p>
+    </section>
+
+    <!-- Stufe 6 · Wie es weitergeht -->
+    <section class="mat-section" id="weiter" data-stufe="6">
+      <h2><span class="mat-nr">5</span>Wie es weitergeht</h2>
+      <aside class="notiz">
+        <span class="notiz-kopf">Sprechnotiz · Reihenfolge</span>
+        <ul>
+          <li><strong>1 · Kernsatz:</strong> „Ein Ziel für 2027 ist erst gut, wenn klar ist, was du dafür hinter dir lässt.“</li>
+          <li><strong>2 · Hausaufgabe:</strong> das ausführliche Jahresinterview, zwischen den Jahren, eine halbe Stunde. Gern im Sprachmodus beim Spaziergang. Dann die Jahresbilanz auf einer Seite, und einem Menschen davon erzählen.</li>
+          <li><strong>3 · INQA, höchstens eine Minute</strong> (Text wie im November).</li>
+          <li><strong>4 · Januar</strong>, 15.01., dritter Freitag: Ziele, die im März noch gelten. Weitersagen.</li>
+          <li><strong>5 · Feedback</strong> in den Chat: „Was nimmst du mit?“ und „Was soll ich beim nächsten Mal anders machen?“</li>
+          <li><strong>6 · Aufzeichnung stoppen.</strong> Danach in der Leiste „Alles“ klicken.</li>
+        </ul>
+      </aside>
+
+      <ul class="stichworte kurz">
+        <li>Zwischen den Jahren: das ausführliche Jahresinterview</li>
+        <li>Deine Jahresbilanz auf einer Seite</li>
+        <li>Nächster KI-Talk: Freitag, 15. Januar 2027</li>
+      </ul>
+
+      <h3>Deine Hausaufgabe: das ausführliche Jahresinterview</h3>
+      <div class="lesetext">
+        <p>Heute war es die Kurzfassung. Nimm dir zwischen den Jahren eine halbe Stunde und führe das ganze Gespräch, mit bis zu zehn Fragen. Am besten im Sprachmodus, zum Beispiel beim Spaziergang. Danach im selben Chat „Bilanz“ (Prompt 2) und deine Vorhaben (Prompt 3).</p>
+      </div>
+      <div class="prompt">
+        <div class="prompt-kopf"><strong>Das ausführliche Jahresinterview</strong><span class="prompt-knoepfe"><button type="button" class="ansehen" aria-expanded="false">Ansehen</button><button type="button" class="kopieren" data-ziel="p-lang">Kopieren</button></span></div>
+<pre id="p-lang">Führe mit mir ein Jahresgespräch über mein Jahr 2026, so wie ein guter Vorgesetzter
+es mit einem Mitarbeiter führt. Ich bin <mark class="beispiel">Geschäftsführer eines Metallbaubetriebs mit 40 Mitarbeitern</mark>.
+
+Meine drei Stichworte zu 2026: <mark class="beispiel">Großauftrag, Fachkräfte, Hallenneubau verschoben</mark>
+
+So gehst du vor:
+- Stell immer nur eine Frage und warte auf meine Antwort.
+- Beginne bei meinen Stichworten. Bleibe ich allgemein, frag nach: Woran machst du
+  das fest? Was war dein Anteil daran?
+- Diese Themen gehören ins Gespräch, die Reihenfolge wählst du:
+  1. Was hat 2026 getragen?
+  2. Was hat mehr Kraft gekostet, als es gebracht hat?
+  3. Was hast du vor dir hergeschoben?
+  4. Was würdest du heute nicht mehr neu beginnen, wenn du es nicht schon tätest?
+  5. Wer hat dir geholfen, und weiß er das?
+- Höchstens zehn Fragen. Danach schreibst du nur: „Das Gespräch ist fertig. Schreib
+  Bilanz, wenn du die Auswertung willst.“
+- Während des Gesprächs keine Ratschläge, keine Bewertung, kein Lob. Nur Fragen.
+- Kurze Fragen, Du-Form.</pre>
+      </div>
+
+      <h3>Vorlage: Meine Jahresbilanz 2026 auf einer Seite</h3>
+      <div class="dz-vorlage">
+        <div class="breit"><b>Meine drei Stichworte zu 2026</b><p>Das Jahr in drei Worten</p></div>
+        <div><b>Was getragen hat</b><p>Drei Dinge, und wer daran beteiligt war</p></div>
+        <div><b>Was mehr Kraft gekostet hat, als es gebracht hat</b><p>Ehrlich, ohne Rechtfertigung</p></div>
+        <div><b>Was ich 2027 nicht mehr tue</b><p>Höchstens drei Punkte</p></div>
+        <div><b>Meine Vorhaben 2027</b><p>Höchstens drei · je: Woran merke ich es Ende März?</p></div>
+        <div class="breit"><b>Wem ich davon erzähle</b><p>Team, Partner, Gruppe: Wer es weiß, fragt nach.</p></div>
+      </div>
+      <p class="lesetext">Die Vorlage zum Ausfüllen ist im Workbook.</p>
+
+      <ul class="lesetext">
+        <li><strong>Workbook:</strong> Wer heute dabei ist, bekommt in den nächsten Tagen das Workbook mit allen Prompts, der Vorlage und den Antworten auf die Fragen aus der Runde.</li>
+        <li><strong>Nächster KI-Talk:</strong> Freitag, 15. Januar 2027, 8:30 bis 9:30 Uhr, ausnahmsweise am dritten Freitag. Thema: Ziele, die im März noch gelten. Du bist für die Reihe angemeldet, die Einladung kommt automatisch.</li>
+        <li><strong>Weitersagen:</strong> Wenn du jemanden kennst, dem das helfen würde, schick ihm den Link zur <a href="https://ki-talk.trust-unternehmer.de">KI-Talk-Seite</a>.</li>
+      </ul>
+      <div class="mat-tipp">
+        <p><strong>Und wenn du KI im ganzen Betrieb angehen willst:</strong> Was du hier für dich ausprobierst, kann dein ganzes Team, mit gemeinsamen Spielregeln, freigegebenen Werkzeugen und geklärtem Datenschutz. Dafür gibt es ein sechsmonatiges Projekt, das über INQA-Coaching zu 80 % gefördert wird. <a href="https://inqa.trust-unternehmer.de">Alles zum Projekt</a> · Fragen? Sprich mich einfach an.</p>
+      </div>
+      <p class="merksatz">Wer zurückschaut, setzt sich 2027 nicht noch einmal die Vorsätze von 2026.</p>
+    </section>
+
+    <!-- Nach dem Talk · Quellen -->
+    <section class="mat-section" id="quellen" data-stufe="99">
+      <h2><span class="mat-nr">6</span>Quellen</h2>
+      <ul class="quellen">
+        <li><strong>Giada Di Stefano, Francesca Gino, Gary Pisano, Bradley Staats:</strong> „Learning by Thinking: How Reflection Can Spur Progress Along the Learning Curve“, Harvard Business School Working Paper 14-093 (2014, überarbeitet 2023). Feldversuch: 15 Minuten Reflexion am Ende jedes Schulungstags, rund 23 % bessere Ergebnisse im Abschlusstest.</li>
+        <li><strong>Fredmund Malik:</strong> „Führen Leisten Leben“. Systematische Müllabfuhr: regelmäßig prüfen, was man heute nicht mehr neu beginnen würde.</li>
+        <li><strong>Peter F. Drucker:</strong> „Managing for Results“. Ursprung der Frage nach dem planmäßigen Aufgeben.</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<div class="stufe-neu" id="stufe-neu" hidden>
+  <button type="button" id="stufe-neu-knopf">Neu freigegeben: <span id="stufe-neu-titel"></span> ↓</button>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>Thomas Brandenburger</strong> · TB UnternehmerImpulse eG<br>
+      Am Zwingel 2 · 35683 Dillenburg
+    </div>
+    <div>
+      <a href="https://trust-unternehmer.de">trust-unternehmer.de</a> ·
+      <a href="https://trust-unternehmer.de/impressum">Impressum</a> ·
+      <a href="https://trust-unternehmer.de/datenschutz">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Kopier-Knöpfe und Ansehen. ES5, wie November. */
+(function () {
+  function rueckfall(text) {
+    var feld = document.createElement('textarea');
+    feld.value = text;
+    feld.setAttribute('readonly', '');
+    feld.style.position = 'fixed';
+    feld.style.top = '-1000px';
+    document.body.appendChild(feld);
+    feld.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(feld);
+    return ok;
+  }
+  function melden(knopf, ok) {
+    var alt = knopf.getAttribute('data-text') || knopf.textContent;
+    knopf.setAttribute('data-text', alt);
+    knopf.textContent = ok ? 'Kopiert ✓' : 'Bitte markieren und kopieren';
+    if (ok) { knopf.className += ' ok'; }
+    window.setTimeout(function () {
+      knopf.textContent = alt;
+      knopf.className = knopf.className.replace(/\s?ok\b/g, '');
+    }, 2000);
+  }
+  function kopieren(knopf, text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { melden(knopf, true); },
+        function () { melden(knopf, rueckfall(text)); });
+    } else {
+      melden(knopf, rueckfall(text));
+    }
+  }
+  var knoepfe = document.querySelectorAll('.kopieren');
+  for (var k = 0; k < knoepfe.length; k++) {
+    knoepfe[k].addEventListener('click', function () {
+      kopieren(this, document.getElementById(this.getAttribute('data-ziel')).textContent);
+    });
+  }
+  var ansehen = document.querySelectorAll('.ansehen');
+  for (var a = 0; a < ansehen.length; a++) {
+    ansehen[a].addEventListener('click', function () {
+      var karte = this.parentNode.parentNode.parentNode;
+      var offen = karte.className.indexOf('offen') === -1;
+      karte.className = offen ? karte.className + ' offen' : karte.className.replace(/\s?offen\b/g, '');
+      this.textContent = offen ? 'Zuklappen' : 'Ansehen';
+      this.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+
+<script>
+/* Countdown-Uhren für die Runden. ES5. Läuft lokal im Browser,
+   Thomas teilt seinen Bildschirm, alle sehen dieselbe Uhr. */
+(function () {
+  function format(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  var uhren = document.querySelectorAll('.dz-uhr');
+  for (var i = 0; i < uhren.length; i++) {
+    (function (uhr) {
+      var gesamt = parseInt(uhr.getAttribute('data-sekunden'), 10);
+      var rest = gesamt, timer = null;
+      var anzeige = uhr.querySelector('.dz-uhr-zeit');
+      var start = uhr.querySelector('.uhr-start');
+      function zeigen() { anzeige.textContent = rest > 0 ? format(rest) : 'Zeit'; }
+      function stoppen() {
+        if (timer) { window.clearInterval(timer); timer = null; }
+        uhr.className = uhr.className.replace(/\s?laeuft\b/g, '');
+        start.textContent = rest > 0 ? 'Weiter' : 'Start';
+      }
+      start.addEventListener('click', function () {
+        if (timer) { stoppen(); return; }
+        if (rest <= 0) { rest = gesamt; uhr.className = uhr.className.replace(/\s?ende\b/g, ''); }
+        uhr.className += ' laeuft';
+        start.textContent = 'Pause';
+        timer = window.setInterval(function () {
+          rest -= 1;
+          zeigen();
+          if (rest <= 0) { stoppen(); uhr.className += ' ende'; start.textContent = 'Start'; }
+        }, 1000);
+      });
+      uhr.querySelector('.uhr-null').addEventListener('click', function () {
+        stoppen();
+        rest = gesamt;
+        uhr.className = uhr.className.replace(/\s?ende\b/g, '');
+        start.textContent = 'Start';
+        zeigen();
+      });
+    })(uhren[i]);
+  }
+})();
+</script>
+
+<script>
+/* Schrittweise Freischaltung, unverändert aus November.
+   Nur STUFEN_URL (talk=2026-12) und MAX_STUFE (6) angepasst. */
+(function () {
+  var STUFEN_URL = 'https://ki-talk-stufe.thb-ad8.workers.dev/stufe?talk=2026-12';
+  var ABFRAGE_MS = 5000;
+  var MAX_STUFE = 6;
+  var wurzel = document.documentElement;
+  var suche = window.location.search;
+
+  if (/[?&]alles\b/.test(suche)) { return; }
+
+  var istModerator = /[?&]moderator\b/.test(suche);
+  var aktuell = -1;
+  var ersteAntwort = false;
+
+  function alleZeigen() {
+    wurzel.className = wurzel.className.replace(/\s?stufen-aktiv\b/g, '');
+  }
+
+  function anwenden(stufe, vonModerator) {
+    if (stufe === aktuell) { return; }
+    var vorher = aktuell;
+    if (stufe >= 99) {
+      wurzel.className = wurzel.className.replace(/\s?praesentation\b/g, '');
+    } else if (wurzel.className.indexOf('praesentation') === -1) {
+      wurzel.className += ' praesentation';
+    }
+    aktuell = stufe;
+    var elemente = document.querySelectorAll('[data-stufe]');
+    var ersterNeuer = null;
+    for (var i = 0; i < elemente.length; i++) {
+      var s = parseInt(elemente[i].getAttribute('data-stufe'), 10);
+      var sichtbar = s <= stufe;
+      var war = elemente[i].className.indexOf('frei') !== -1;
+      if (sichtbar && !war) {
+        elemente[i].className += ' frei';
+        if (vorher >= 0 && elemente[i].tagName === 'SECTION') { ersterNeuer = elemente[i]; }
+      } else if (!sichtbar && war) {
+        elemente[i].className = elemente[i].className.replace(/\s?frei\b/g, '');
+      }
+    }
+    if (ersterNeuer) {
+      if (vonModerator) {
+        ersterNeuer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        hinweisZeigen(ersterNeuer);
+      }
+    }
+    leisteAktualisieren();
+  }
+
+  var hinweis = document.getElementById('stufe-neu');
+  var hinweisZiel = null;
+  var hinweisTimer = null;
+  function hinweisZeigen(abschnitt) {
+    var h2 = abschnitt.querySelector('h2');
+    var titel = h2 ? h2.textContent.replace(/^\s*\d+\s*/, '') : 'nächster Abschnitt';
+    document.getElementById('stufe-neu-titel').textContent = titel;
+    hinweisZiel = abschnitt;
+    hinweis.hidden = false;
+    if (hinweisTimer) { window.clearTimeout(hinweisTimer); }
+    hinweisTimer = window.setTimeout(function () { hinweis.hidden = true; }, 12000);
+  }
+  document.getElementById('stufe-neu-knopf').addEventListener('click', function () {
+    if (hinweisZiel) { hinweisZiel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    hinweis.hidden = true;
+  });
+
+  function abfragen() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', STUFEN_URL + '&t=' + new Date().getTime(), true);
+    xhr.timeout = 4000;
+    xhr.onload = function () {
+      if (xhr.status !== 200) { return; }
+      var daten;
+      try { daten = JSON.parse(xhr.responseText); } catch (e) { return; }
+      if (typeof daten.stufe !== 'number') { return; }
+      ersteAntwort = true;
+      if (!istModerator || aktuell < 0) { anwenden(daten.stufe, false); }
+    };
+    xhr.send();
+  }
+
+  window.setTimeout(function () {
+    if (!ersteAntwort) { alleZeigen(); }
+  }, 6000);
+
+  abfragen();
+  if (!istModerator) { window.setInterval(abfragen, ABFRAGE_MS); }
+
+  var leiste = null;
+  function leisteAktualisieren() {
+    if (!leiste) { return; }
+    var anzeige = aktuell > MAX_STUFE ? 'alles' : (aktuell < 0 ? '–' : aktuell + ' von ' + MAX_STUFE);
+    leiste.querySelector('.ml-stand').textContent = 'Stufe ' + anzeige;
+  }
+
+  function schluessel() {
+    try { return window.localStorage.getItem('kiTalkModerator') || ''; } catch (e) { return ''; }
+  }
+
+  function setzen(stufe) {
+    var key = schluessel();
+    var meldung = leiste.querySelector('.ml-meldung');
+    if (!key) { meldung.textContent = 'Erst Schlüssel eintragen'; return; }
+    stufe = Math.max(0, Math.min(99, stufe));
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', STUFEN_URL, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.setRequestHeader('Authorization', 'Bearer ' + key);
+    xhr.timeout = 6000;
+    meldung.textContent = 'sende …';
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        meldung.textContent = 'freigegeben';
+        anwenden(stufe, true);
+      } else if (xhr.status === 401) {
+        meldung.textContent = 'Schlüssel falsch';
+      } else {
+        meldung.textContent = 'Fehler ' + xhr.status;
+      }
+    };
+    xhr.onerror = xhr.ontimeout = function () { meldung.textContent = 'keine Verbindung'; };
+    xhr.send(JSON.stringify({ stufe: stufe }));
+  }
+
+  if (istModerator) {
+    wurzel.className += ' moderator';
+    leiste = document.createElement('div');
+    leiste.className = 'mod-leiste';
+    leiste.innerHTML =
+      '<span class="ml-stand">Stufe –</span>' +
+      '<button type="button" class="ml-zurueck" title="Eine Stufe zurück">‹</button>' +
+      '<button type="button" class="ml-weiter">Nächster Abschnitt ›</button>' +
+      '<button type="button" class="ml-alles" title="Alles freigeben">Alles</button>' +
+      '<span class="ml-meldung"></span>' +
+      '<span class="ml-key"' + (schluessel() ? ' hidden' : '') + '><input type="password" placeholder="Schlüssel" aria-label="Moderator-Schlüssel"><button type="button">OK</button></span>';
+    document.body.appendChild(leiste);
+    leiste.querySelector('.ml-weiter').addEventListener('click', function () { setzen(aktuell >= MAX_STUFE ? 99 : (aktuell < 0 ? 0 : aktuell) + 1); });
+    leiste.querySelector('.ml-zurueck').addEventListener('click', function () { setzen((aktuell > MAX_STUFE ? MAX_STUFE : aktuell) - 1); });
+    leiste.querySelector('.ml-alles').addEventListener('click', function () { setzen(99); });
+    leiste.querySelector('.ml-key button').addEventListener('click', function () {
+      var wert = leiste.querySelector('.ml-key input').value.trim();
+      try { window.localStorage.setItem('kiTalkModerator', wert); } catch (e) {}
+      leiste.querySelector('.ml-key').hidden = true;
+      leiste.querySelector('.ml-meldung').textContent = 'Schlüssel gespeichert';
+    });
+    leisteAktualisieren();
+  }
+})();
+</script>
+
+</body>
+</html>
